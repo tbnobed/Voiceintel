@@ -1,0 +1,42 @@
+lly
+2026-08-20 02:50:31,700 [INFO] asyncssh: [conn=206] Accepted SSH client connection
+2026-08-20 02:50:31,700 [INFO] asyncssh: [conn=206]   Local address: 172.18.0.5, port 2222
+2026-08-20 02:50:31,700 [INFO] asyncssh: [conn=206]   Peer address: 198.105.202.150, port 19329
+2026-08-20 02:50:31,700 [INFO] app.services.sftp_server: SFTP: connection from 198.105.202.150:19329
+2026-08-20 02:50:31,994 [INFO] asyncssh: [conn=206] Beginning auth for user five9
+2026-08-20 02:50:32,108 [INFO] app.services.sftp_server: SFTP: 'five9' authenticated (password)
+2026-08-20 02:50:32,108 [INFO] asyncssh: [conn=206] Auth for user five9 succeeded
+2026-08-20 02:50:32,164 [INFO] asyncssh: [conn=206, chan=0] New SSH session requested
+2026-08-20 02:50:32,220 [INFO] asyncssh: [conn=206, chan=0]   Subsystem: sftp
+2026-08-20 02:50:32,221 [INFO] asyncssh.sftp: [conn=206, chan=0] Starting SFTP server
+2026-08-20 02:50:34,026 [INFO] asyncssh: [conn=206, chan=0] Received channel close
+2026-08-20 02:50:34,026 [INFO] asyncssh: [conn=206, chan=0] Channel closed
+2026-08-20 02:50:34,027 [INFO] asyncssh.sftp: [conn=206, chan=0] SFTP server exited
+2026-08-20 02:50:34,027 [INFO] asyncssh: [conn=206, chan=0] Closing channel
+2026-08-20 02:50:34,027 [WARNING] app.services.sftp_server: SFTP: connection closed with error: Connection lost
+2026-08-20 02:50:49,834 [INFO] faster_whisper: Processing audio with duration 04:08.420
+2026-08-20 02:50:50,292 [INFO] faster_whisper: VAD filter removed 00:17.360 of audio
+2026-08-20 02:50:50,572 [INFO] faster_whisper: Detected language 'en' with probability 1.00
+2026-08-20 02:50:58,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-20 02:51:28 UTC)" (scheduled at 2026-08-20 02:50:58.851737+00:00)
+2026-08-20 02:50:58,852 [INFO] app.services.sftp_watcher: SFTP watcher: 1 file(s) ready to process
+2026-08-20 02:50:58,860 [INFO] app.services.sftp_watcher: SFTP watcher: moved '5613966359Prayer by dfreeman@tbn.tv @ 9_46_32 PM.wav' → /data/storage/voicemails/recordings_8_19_2026_5613966359Prayer by dfreeman@tbn.tv @ 9_46_32 PM.wav
+2026-08-20 02:50:58,860 [INFO] app.services.sftp_watcher: SFTP watcher: submitted '5613966359Prayer by dfreeman@tbn.tv @ 9_46_32 PM.wav' to pipeline (caller='5613966359', agent='dfreeman@tbn.tv')
+2026-08-20 02:50:58,861 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-20 02:51:28 UTC)" executed successfully
+2026-08-20 02:51:00,173 [INFO] app.services.transcription_service: Transcribed '/data/storage/processed/recordings_8_19_2026_8163518799Prayer by dpino@tbn.tv @ 9_42_11 PM_converted.wav' in 10.43s — lang=en, segments=76
+2026-08-20 02:51:00,333 [INFO] app.services.audio_service: Extracted stereo channels from /data/storage/voicemails/recordings_8_19_2026_8163518799Prayer by dpino@tbn.tv @ 9_42_11 PM.wav
+2026-08-20 02:51:02,625 [INFO] httpx2: HTTP Request: POST http://ollama:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-20 02:51:02,638 [INFO] app.services.pipeline: AI summary for vm 21464: status=success in 2170 ms
+2026-08-20 02:51:02,708 [INFO] app.services.audio_service: Converted /data/storage/voicemails/recordings_8_19_2026_5613966359Prayer by dfreeman@tbn.tv @ 9_46_32 PM.wav -> /data/storage/processed/recordings_8_19_2026_5613966359Prayer by dfreeman@tbn.tv @ 9_46_32 PM_converted.wav
+2026-08-20 02:51:02,759 [INFO] app.services.pipeline: Voicemail record created id=21465: 5613966359Prayer by dfreeman@tbn.tv @ 9_46_32 PM.wav
+2026-08-20 02:51:02,764 [INFO] app.services.pipeline: Campaign routing: vm 21465 → team 'Prayer' (id=1) via campaign='Prayer'
+2026-08-20 02:51:02,852 [INFO] faster_whisper: Processing audio with duration 03:44.920
+2026-08-20 02:51:03,281 [INFO] faster_whisper: VAD filter removed 00:06.608 of audio
+2026-08-20 02:51:03,535 [INFO] faster_whisper: Detected language 'en' with probability 1.00
+2026-08-20 02:51:25,806 [INFO] app.services.transcription_service: Transcribed '/data/storage/processed/recordings_8_19_2026_5613966359Prayer by dfreeman@tbn.tv @ 9_46_32 PM_converted.wav' in 23.04s — lang=en, segments=98
+2026-08-20 02:51:25,972 [INFO] app.services.audio_service: Extracted stereo channels from /data/storage/voicemails/recordings_8_19_2026_5613966359Prayer by dfreeman@tbn.tv @ 9_46_32 PM.wav
+2026-08-20 02:51:25,985 [INFO] app.services.pipeline: Stereo speaker labels unavailable for vm 21465: Stereo channels overlapped for a transcript turn; mixed transcript retained.
+2026-08-20 02:51:25,993 [INFO] app.services.pipeline: Processed voicemail id=21465: 5613966359Prayer by dfreeman@tbn.tv @ 9_46_32 PM.wav status=completed
+2026-08-20 02:51:27,821 [INFO] httpx2: HTTP Request: POST http://ollama:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-20 02:51:27,834 [INFO] app.services.pipeline: AI summary for vm 21465: status=success in 1829 ms
+2026-08-20 02:51:28,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-20 02:51:58 UTC)" (scheduled at 2026-08-20 02:51:28.851737+00:00)
+2026-08-20 02:51:28,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-20 02:51:58 UTC)" executed successfully
