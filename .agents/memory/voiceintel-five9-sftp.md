@@ -40,11 +40,12 @@ description: How Five9 call recordings flow into VoiceIntel via SFTP, and how th
 
 ## Five9 timestamp handling
 - Five9 filename times are local wall-clock values in `DISPLAY_TZ`; convert them to UTC before storing because the database uses naive UTC.
-- Historical SFTP records are time-corrected during startup backfill from their flattened filename and created-date prefix.
+- The created-date directory can roll over in UTC before the filename's local clock reaches midnight. Use it only as a date hint and choose the adjacent local date nearest the file upload time.
+- Never rewrite historical SFTP timestamps during startup backfill. Timestamp repair must be an explicit, targeted operation.
 
-**Why:** Treating `3:23 PM` as UTC makes it render as `10:23 AM` in Chicago, pushing recent recordings below older rows in the default date sort.
+**Why:** Combining tomorrow's UTC date folder with today's late-evening local filename time creates a call almost 24 hours in the future. Automatic backfill then repeatedly spreads the bad date.
 
-**How to apply:** Parse `recordings/<month>_<day>_<year>/` (or the flattened equivalent) and use that date plus the filename time for both newly ingested and repaired recordings.
+**How to apply:** For new uploads, compare the date hint and its adjacent days after UTC conversion against the file mtime. For existing rows, use a reviewed one-time repair scoped only to demonstrably future timestamps.
 
 ## UI separation
 - `/voicemails` filters WHERE source='email' OR source IS NULL

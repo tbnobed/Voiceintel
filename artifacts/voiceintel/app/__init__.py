@@ -532,9 +532,9 @@ def _seed_five9_teams():
 def _backfill_five9_recordings():
     """
     Repair historical Five9 rows that were ingested before campaign/agent
-    parsing and timezone conversion were available. This is safe to run on
-    every boot: it fills only a missing agent and an unlocked, missing team
-    assignment, while correcting Five9 filename timestamps.
+    parsing was available. This is safe to run on every boot: it fills only a
+    missing agent and an unlocked, missing team assignment. Historical call
+    timestamps are never rewritten automatically.
 
     Five9 files are flattened into storage paths before pipeline processing, so
     the filename parser accepts both current raw upload names and the older
@@ -551,7 +551,6 @@ def _backfill_five9_recordings():
     normalized_sources = 0
     repaired_agents = 0
     repaired_teams = 0
-    repaired_times = 0
 
     recordings_to_repair = (
         Voicemail.query
@@ -573,10 +572,6 @@ def _backfill_five9_recordings():
             voicemail.agent = parsed["agent"]
             repaired_agents += 1
 
-        if parsed["recorded_at"] and voicemail.received_at != parsed["recorded_at"]:
-            voicemail.received_at = parsed["recorded_at"]
-            repaired_times += 1
-
         if (
             voicemail.team_id is None
             and not voicemail.team_locked
@@ -591,14 +586,13 @@ def _backfill_five9_recordings():
                 voicemail.team_id = team.id
                 repaired_teams += 1
 
-    if normalized_sources or repaired_agents or repaired_teams or repaired_times:
+    if normalized_sources or repaired_agents or repaired_teams:
         db.session.commit()
         log.info(
-            "Five9 recording backfill: normalized source=%d, repaired agent=%d, team=%d, time=%d",
+            "Five9 recording backfill: normalized source=%d, repaired agent=%d, team=%d",
             normalized_sources,
             repaired_agents,
             repaired_teams,
-            repaired_times,
         )
     else:
         log.debug("Five9 recording backfill: nothing to repair")

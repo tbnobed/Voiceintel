@@ -32,7 +32,7 @@ import logging
 import os
 import re
 import shutil
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 logger = logging.getLogger(__name__)
@@ -83,6 +83,48 @@ def _five9_time_to_utc(value: datetime) -> datetime:
         .astimezone(timezone.utc)
         .replace(tzinfo=None)
     )
+
+
+def _five9_recorded_at(path: str, time_value: datetime) -> datetime:
+    """
+    Resolve Five9's local filename time to a UTC timestamp.
+
+    Five9's created-date directory can roll over on UTC while the filename
+    clock is still on the previous local day. Treat the directory date as a
+    hint, then select the adjacent local date whose UTC timestamp is closest
+    to the uploaded file's modification time. This prevents late-evening
+    calls from being placed almost 24 hours in the future.
+    """
+    try:
+        reference_utc = datetime.fromtimestamp(os.path.getmtime(path), timezone.utc)
+    except OSError:
+        reference_utc = datetime.now(timezone.utc)
+
+    date_hint = _five9_recording_date(path)
+    if date_hint is None:
+        display_tz = os.environ.get("DISPLAY_TZ", "America/Chicago")
+        try:
+            local_zone = ZoneInfo(display_tz)
+        except Exception:
+            local_zone = ZoneInfo("America/Chicago")
+        date_hint = reference_utc.astimezone(local_zone).date()
+
+    candidates = []
+    for day_offset in (-1, 0, 1):
+        candidate_date = date_hint + timedelta(days=day_offset)
+        local_value = datetime(
+            candidate_date.year,
+            candidate_date.month,
+            candidate_date.day,
+            time_value.hour,
+            time_value.minute,
+            time_value.second,
+        )
+        candidate_utc = _five9_time_to_utc(local_value)
+        aware_candidate = candidate_utc.replace(tzinfo=timezone.utc)
+        candidates.append((abs(aware_candidate - reference_utc), candidate_utc))
+
+    return min(candidates, key=lambda candidate: candidate[0])[1]
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -154,11 +196,7 @@ def _parse_five9_filename(path: str) -> dict:
         for fmt in ("%I_%M_%S %p", "%H_%M_%S"):
             try:
                 t = datetime.strptime(time_clean.strip(), fmt)
-                today = _five9_recording_date(path) or datetime.utcnow().date()
-                recorded_at = _five9_time_to_utc(
-                    datetime(today.year, today.month, today.day,
-                             t.hour, t.minute, t.second)
-                )
+                recorded_at = _five9_recorded_at(path, t)
                 break
             except ValueError:
                 continue
