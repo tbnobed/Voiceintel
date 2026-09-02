@@ -124,7 +124,17 @@ def _five9_recorded_at(path: str, time_value: datetime) -> datetime:
         aware_candidate = candidate_utc.replace(tzinfo=timezone.utc)
         candidates.append((abs(aware_candidate - reference_utc), candidate_utc))
 
-    return min(candidates, key=lambda candidate: candidate[0])[1]
+    candidate_utc = min(candidates, key=lambda candidate: candidate[0])[1]
+
+    # A completed upload cannot have a recording timestamp in its future.
+    # Some Five9 exports contain a clock value that is ahead of the SFTP file
+    # mtime (for example, a 11:54 PM filename on a file received at 9:17 PM
+    # Central). Do not show that impossible time in the UI; the upload time is
+    # the only trustworthy fallback for this record.
+    if candidate_utc.replace(tzinfo=timezone.utc) > reference_utc + timedelta(minutes=5):
+        return reference_utc.replace(tzinfo=None)
+
+    return candidate_utc
 
 
 # ──────────────────────────────────────────────────────────────────────────────

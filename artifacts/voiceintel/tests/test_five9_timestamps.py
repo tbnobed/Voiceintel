@@ -69,6 +69,23 @@ class Five9TimestampTests(unittest.TestCase):
             # At 02:05 UTC it is still Sep 1 in Chicago.
             self.assertEqual(parsed["recorded_at"], datetime(2026, 9, 2, 1, 0, 0))
 
+    def test_future_filename_clock_falls_back_to_upload_time(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(
+            os.environ, {"DISPLAY_TZ": "America/Chicago"}
+        ):
+            path = self._recording(
+                directory,
+                "9_1_2026",
+                "5551234567Prayer by agent@example.com @ 11_54_00 PM.wav",
+                datetime(2026, 9, 2, 2, 17, 0),
+            )
+
+            parsed = _parse_five9_filename(path)
+
+            # The file arrived at 9:17 PM Central. A completed upload cannot
+            # have a filename time of 11:54 PM Central.
+            self.assertEqual(parsed["recorded_at"], datetime(2026, 9, 2, 2, 17, 0))
+
 
 if __name__ == "__main__":
     unittest.main()

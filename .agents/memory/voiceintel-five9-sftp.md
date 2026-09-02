@@ -41,6 +41,7 @@ description: How Five9 call recordings flow into VoiceIntel via SFTP, and how th
 ## Five9 timestamp handling
 - Five9 filename times are local wall-clock values in `DISPLAY_TZ`; convert them to UTC before storing because the database uses naive UTC.
 - The created-date directory can roll over in UTC before the filename's local clock reaches midnight. Use it only as a date hint and choose the adjacent local date nearest the file upload time.
+- If the resulting parsed time is more than a small tolerance in the future of the upload timestamp, use the upload timestamp rather than displaying an impossible future call time.
 - Never rewrite historical SFTP timestamps during startup backfill. Timestamp repair must be an explicit, targeted operation.
 
 **Why:** Combining tomorrow's UTC date folder with today's late-evening local filename time creates a call almost 24 hours in the future. Automatic backfill then repeatedly spreads the bad date.
