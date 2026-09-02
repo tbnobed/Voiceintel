@@ -1,0 +1,1333 @@
+=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:43:47 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:43:47 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:43:53 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:43:54 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:43:54 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:43:54 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:43:58,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:44:28 UTC)" (scheduled at 2026-08-29 00:43:58.851737+00:00)
+app-1           | 2026-08-29 00:43:58,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:44:28 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:43:59 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:01 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:01 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:02 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:05 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:08 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:08 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:08 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:11 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:15 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:16 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:16 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:17 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:23 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:44:23,671 [INFO] asyncssh: [conn=43573] Accepted SSH client connection
+app-1           | 2026-08-29 00:44:23,671 [INFO] asyncssh: [conn=43573]   Local address: 172.18.0.5, port 2222
+app-1           | 2026-08-29 00:44:23,671 [INFO] asyncssh: [conn=43573]   Peer address: 198.105.202.150, port 52207
+app-1           | 2026-08-29 00:44:23,671 [INFO] app.services.sftp_server: SFTP: connection from 198.105.202.150:52207
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:23 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:23 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:44:24,034 [INFO] asyncssh: [conn=43573] Beginning auth for user five9
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:24 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:44:24,190 [INFO] app.services.sftp_server: SFTP: 'five9' authenticated (password)
+app-1           | 2026-08-29 00:44:24,190 [INFO] asyncssh: [conn=43573] Auth for user five9 succeeded
+app-1           | 2026-08-29 00:44:24,268 [INFO] asyncssh: [conn=43573, chan=0] New SSH session requested
+app-1           | 2026-08-29 00:44:24,345 [INFO] asyncssh: [conn=43573, chan=0]   Subsystem: sftp
+app-1           | 2026-08-29 00:44:24,345 [INFO] asyncssh.sftp: [conn=43573, chan=0] Starting SFTP server
+app-1           | 2026-08-29 00:44:26,868 [INFO] asyncssh: [conn=43573, chan=0] Received channel close
+app-1           | 2026-08-29 00:44:26,868 [INFO] asyncssh: [conn=43573, chan=0] Channel closed
+app-1           | 2026-08-29 00:44:26,868 [INFO] asyncssh.sftp: [conn=43573, chan=0] SFTP server exited
+app-1           | 2026-08-29 00:44:26,869 [INFO] asyncssh: [conn=43573, chan=0] Closing channel
+app-1           | 2026-08-29 00:44:26,869 [WARNING] app.services.sftp_server: SFTP: connection closed with error: Connection lost
+app-1           | 2026-08-29 00:44:28,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:44:58 UTC)" (scheduled at 2026-08-29 00:44:28.851737+00:00)
+app-1           | 2026-08-29 00:44:28,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:44:58 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:30 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+ollama-1        | [GIN] 2026/06/06 - 01:14:30 | 200 |     177.267µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:14:40 | 200 |      43.207µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:14:40 | 200 |     619.339µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:14:50 | 200 |      16.935µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:14:50 | 200 |     193.727µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:15:00 | 200 |      55.208µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:15:00 | 200 |     623.557µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:15:10 | 200 |      48.795µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:15:10 | 200 |     318.439µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:15:20 | 200 |      48.878µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:15:20 | 200 |     559.914µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:15:30 | 200 |      27.828µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:15:30 | 200 |      303.61µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:15:40 | 200 |      19.545µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:15:40 | 200 |     207.573µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:15:51 | 200 |     423.456µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:15:51 | 200 |     314.614µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:16:01 | 200 |      14.022µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:16:01 | 200 |     130.836µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:16:11 | 200 |      35.884µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:16:11 | 200 |     383.993µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:16:21 | 200 |      52.456µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:16:21 | 200 |     597.186µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:16:31 | 200 |      41.891µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:16:31 | 200 |     428.004µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:16:41 | 200 |      13.607µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:16:41 | 200 |     114.655µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:16:51 | 200 |       26.53µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:16:51 | 200 |     285.083µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:17:01 | 200 |       22.57µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:17:01 | 200 |     258.856µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:17:11 | 200 |      40.507µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:17:11 | 200 |      286.73µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:17:21 | 200 |      14.589µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:17:21 | 200 |     135.754µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:17:31 | 200 |      18.879µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:17:31 | 200 |     185.141µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:17:41 | 200 |      18.532µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:17:41 | 200 |      204.71µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:30 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:31 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:31 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:36 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+ollama-1        | [GIN] 2026/06/06 - 01:17:52 | 200 |      28.811µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:17:52 | 200 |     408.865µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:18:02 | 200 |      17.737µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:18:02 | 200 |     177.121µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:18:12 | 200 |       18.14µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:18:12 | 200 |     204.301µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:18:22 | 200 |      69.545µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:18:22 | 200 |     549.281µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:18:32 | 200 |      45.333µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:18:32 | 200 |     333.573µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:18:42 | 200 |      27.427µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:18:42 | 200 |     232.799µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:18:52 | 200 |      15.642µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:18:52 | 200 |     219.933µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:19:02 | 200 |      14.789µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:19:02 | 200 |     131.119µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:19:12 | 200 |      17.826µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:19:12 | 200 |     286.251µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:19:22 | 200 |      50.525µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:19:22 | 200 |     556.835µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:19:32 | 200 |     107.044µs |       127.0.0.1 | HEAD     "/"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:37 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:37 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:37 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:42 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:44:44,437 [INFO] asyncssh: [conn=43574] Accepted SSH client connection
+app-1           | 2026-08-29 00:44:44,438 [INFO] asyncssh: [conn=43574]   Local address: 172.18.0.5, port 2222
+app-1           | 2026-08-29 00:44:44,438 [INFO] asyncssh: [conn=43574]   Peer address: 193.24.211.204, port 40164
+app-1           | 2026-08-29 00:44:44,438 [INFO] app.services.sftp_server: SFTP: connection from 193.24.211.204:40164
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:44 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:19:32 | 200 |     810.921µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:19:42 | 200 |      26.066µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:19:42 | 200 |     269.625µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:19:53 | 200 |      16.008µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:19:53 | 200 |     157.655µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:20:03 | 200 |      25.064µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:20:03 | 200 |     298.319µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:20:13 | 200 |      33.334µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:20:13 | 200 |     312.796µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:20:23 | 200 |       64.93µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:20:23 | 200 |     517.229µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:20:33 | 200 |      24.571µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:20:33 | 200 |     205.925µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:20:43 | 200 |      63.595µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:20:43 | 200 |     544.952µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:20:53 | 200 |      50.936µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:20:53 | 200 |     416.151µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:21:03 | 200 |      19.773µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:21:03 | 200 |     206.817µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:21:13 | 200 |      13.189µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:21:13 | 200 |     153.254µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:21:23 | 200 |      19.598µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:21:23 | 200 |     348.659µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:21:33 | 200 |      17.284µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:21:33 | 200 |     184.363µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:21:43 | 200 |      26.038µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:21:43 | 200 |      412.45µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:21:54 | 200 |      15.573µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:21:54 | 200 |     194.642µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:22:04 | 200 |      13.087µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:22:04 | 200 |     117.118µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:22:14 | 200 |      13.456µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:22:14 | 200 |      219.01µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:22:24 | 200 |      25.012µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:22:24 | 200 |     300.887µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:22:34 | 200 |      34.199µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:22:34 | 200 |     405.171µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:22:44 | 200 |      18.473µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:22:44 | 200 |     189.353µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:44 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:44 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:44:45,324 [INFO] asyncssh: [conn=43574] Beginning auth for user guest
+app-1           | 2026-08-29 00:44:45,326 [WARNING] app.services.sftp_server: SFTP: unknown user 'guest' — will fail all auth methods
+app-1           | 2026-08-29 00:44:45,326 [WARNING] app.services.sftp_server: SFTP: password auth failed for 'guest'
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:48 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:51 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:51 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:51 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:54 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:44:56,867 [INFO] asyncssh: [conn=43575] Accepted SSH client connection
+app-1           | 2026-08-29 00:44:56,867 [INFO] asyncssh: [conn=43575]   Local address: 172.18.0.5, port 2222
+app-1           | 2026-08-29 00:44:56,867 [INFO] asyncssh: [conn=43575]   Peer address: 198.105.202.150, port 23268
+app-1           | 2026-08-29 00:44:56,867 [INFO] app.services.sftp_server: SFTP: connection from 198.105.202.150:23268
+app-1           | 2026-08-29 00:44:57,232 [INFO] asyncssh: [conn=43575] Beginning auth for user five9
+app-1           | 2026-08-29 00:44:57,387 [INFO] app.services.sftp_server: SFTP: 'five9' authenticated (password)
+app-1           | 2026-08-29 00:44:57,388 [INFO] asyncssh: [conn=43575] Auth for user five9 succeeded
+app-1           | 2026-08-29 00:44:57,465 [INFO] asyncssh: [conn=43575, chan=0] New SSH session requested
+app-1           | 2026-08-29 00:44:57,542 [INFO] asyncssh: [conn=43575, chan=0]   Subsystem: sftp
+app-1           | 2026-08-29 00:44:57,543 [INFO] asyncssh.sftp: [conn=43575, chan=0] Starting SFTP server
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:58 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:58 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:44:58,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:45:28 UTC)" (scheduled at 2026-08-29 00:44:58.851737+00:00)
+app-1           | 2026-08-29 00:44:58,853 [INFO] app.services.sftp_watcher: SFTP watcher: 1 file(s) ready to process
+app-1           | 2026-08-29 00:44:58,854 [INFO] app.services.sftp_watcher: SFTP watcher: moved '8706885263Prayer by dpino@tbn.tv @ 7_39_34 PM.wav' → /data/storage/voicemails/recordings_8_28_2026_8706885263Prayer by dpino@tbn.tv @ 7_39_34 PM.wav
+app-1           | 2026-08-29 00:44:58,854 [INFO] app.services.sftp_watcher: SFTP watcher: submitted '8706885263Prayer by dpino@tbn.tv @ 7_39_34 PM.wav' to pipeline (caller='8706885263', agent='dpino@tbn.tv')
+app-1           | 2026-08-29 00:44:58,854 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:45:28 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:44:58 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:22:54 | 200 |      25.775µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:22:54 | 200 |     444.648µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:23:04 | 200 |      13.609µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:23:04 | 200 |     113.826µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:23:14 | 200 |      13.012µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:23:14 | 200 |     150.307µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:23:24 | 200 |      53.059µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:23:24 | 200 |     506.959µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:23:34 | 200 |      34.166µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:23:34 | 200 |     380.678µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:23:44 | 200 |      18.261µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:23:44 | 200 |     193.898µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:23:55 | 200 |      84.066µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:23:55 | 200 |     701.598µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:24:05 | 200 |       39.87µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:24:05 | 200 |     403.832µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:24:15 | 200 |       17.81µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:24:15 | 200 |     195.046µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:24:25 | 200 |      47.859µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:24:25 | 200 |     574.463µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 2026-08-29 00:44:58,946 [INFO] app.services.audio_service: Converted /data/storage/voicemails/recordings_8_28_2026_8706885263Prayer by dpino@tbn.tv @ 7_39_34 PM.wav -> /data/storage/processed/recordings_8_28_2026_8706885263Prayer by dpino@tbn.tv @ 7_39_34 PM_converted.wav
+app-1           | 2026-08-29 00:44:59,002 [INFO] app.services.pipeline: Voicemail record created id=25390: 8706885263Prayer by dpino@tbn.tv @ 7_39_34 PM.wav
+app-1           | 2026-08-29 00:44:59,010 [INFO] app.services.pipeline: Campaign routing: vm 25390 → team 'Prayer' (id=1) via campaign='Prayer'
+app-1           | 2026-08-29 00:44:59,112 [INFO] faster_whisper: Processing audio with duration 04:28.740
+app-1           | 2026-08-29 00:44:59,621 [INFO] faster_whisper: VAD filter removed 00:15.684 of audio
+app-1           | 2026-08-29 00:44:59,907 [INFO] faster_whisper: Detected language 'en' with probability 1.00
+app-1           | 2026-08-29 00:45:00,495 [INFO] asyncssh: [conn=43575, chan=0] Received channel close
+app-1           | 2026-08-29 00:45:00,495 [INFO] asyncssh: [conn=43575, chan=0] Channel closed
+app-1           | 2026-08-29 00:45:00,495 [INFO] asyncssh.sftp: [conn=43575, chan=0] SFTP server exited
+app-1           | 2026-08-29 00:45:00,495 [INFO] asyncssh: [conn=43575, chan=0] Closing channel
+app-1           | 2026-08-29 00:45:00,495 [WARNING] app.services.sftp_server: SFTP: connection closed with error: Connection lost
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:00 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:00 +0000] "GET /recordings HTTP/1.1" 200 81051 "https://voice-ai.obtv.io/voicemails" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:00 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:05 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:05 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:05 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:06 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:45:09,901 [INFO] app.services.transcription_service: Transcribed '/data/storage/processed/recordings_8_28_2026_8706885263Prayer by dpino@tbn.tv @ 7_39_34 PM_converted.wav' in 10.89s — lang=en, segments=81
+app-1           | 2026-08-29 00:45:10,046 [INFO] app.services.audio_service: Extracted stereo channels from /data/storage/voicemails/recordings_8_28_2026_8706885263Prayer by dpino@tbn.tv @ 7_39_34 PM.wav
+app-1           | 2026-08-29 00:45:10,312 [INFO] app.services.pipeline: Stereo speaker labels unavailable for vm 25390: Stereo channels were not distinct for every transcript turn; mixed transcript retained.
+app-1           | 2026-08-29 00:45:10,329 [INFO] app.services.pipeline: Processed voicemail id=25390: 8706885263Prayer by dpino@tbn.tv @ 7_39_34 PM.wav status=completed
+app-1           | 2026-08-29 00:45:12,533 [INFO] httpx2: HTTP Request: POST http://ollama:11434/v1/chat/completions "HTTP/1.1 200 OK"
+app-1           | 2026-08-29 00:45:12,546 [INFO] app.services.pipeline: AI summary for vm 25390: status=success in 2203 ms
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:12 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:12 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:12 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:12 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:13 +0000] "GET /recordings HTTP/1.1" 200 81200 "https://voice-ai.obtv.io/voicemails" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:13 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:45:17,989 [INFO] asyncssh: [conn=43576] Accepted SSH client connection
+app-1           | 2026-08-29 00:45:17,989 [INFO] asyncssh: [conn=43576]   Local address: 172.18.0.5, port 2222
+app-1           | 2026-08-29 00:45:17,989 [INFO] asyncssh: [conn=43576]   Peer address: 198.105.202.150, port 16668
+app-1           | 2026-08-29 00:45:17,989 [INFO] app.services.sftp_server: SFTP: connection from 198.105.202.150:16668
+app-1           | 2026-08-29 00:45:18,376 [INFO] asyncssh: [conn=43576] Beginning auth for user five9
+app-1           | 2026-08-29 00:45:18,533 [INFO] app.services.sftp_server: SFTP: 'five9' authenticated (password)
+app-1           | 2026-08-29 00:45:18,533 [INFO] asyncssh: [conn=43576] Auth for user five9 succeeded
+app-1           | 2026-08-29 00:45:18,610 [INFO] asyncssh: [conn=43576, chan=0] New SSH session requested
+app-1           | 2026-08-29 00:45:18,688 [INFO] asyncssh: [conn=43576, chan=0]   Subsystem: sftp
+app-1           | 2026-08-29 00:45:18,689 [INFO] asyncssh.sftp: [conn=43576, chan=0] Starting SFTP server
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:19 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:19 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:19 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:19 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:45:20,322 [INFO] asyncssh: [conn=43576, chan=0] Received channel close
+app-1           | 2026-08-29 00:45:20,323 [INFO] asyncssh: [conn=43576, chan=0] Channel closed
+app-1           | 2026-08-29 00:45:20,323 [INFO] asyncssh.sftp: [conn=43576, chan=0] SFTP server exited
+app-1           | 2026-08-29 00:45:20,323 [INFO] asyncssh: [conn=43576, chan=0] Closing channel
+app-1           | 2026-08-29 00:45:20,323 [WARNING] app.services.sftp_server: SFTP: connection closed with error: Connection lost
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:25 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:26 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:26 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:26 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:45:28,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:45:58 UTC)" (scheduled at 2026-08-29 00:45:28.851737+00:00)
+app-1           | 2026-08-29 00:45:28,853 [INFO] app.services.sftp_watcher: SFTP watcher: 1 file(s) ready to process
+app-1           | 2026-08-29 00:45:28,854 [INFO] app.services.sftp_watcher: SFTP watcher: moved '7575828795Prayer by mpouillon@tbn.tv @ 7_34_30 PM.wav' → /data/storage/voicemails/recordings_8_28_2026_7575828795Prayer by mpouillon@tbn.tv @ 7_34_30 PM.wav
+app-1           | 2026-08-29 00:45:28,854 [INFO] app.services.sftp_watcher: SFTP watcher: submitted '7575828795Prayer by mpouillon@tbn.tv @ 7_34_30 PM.wav' to pipeline (caller='7575828795', agent='mpouillon@tbn.tv')
+app-1           | 2026-08-29 00:45:28,854 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:45:58 UTC)" executed successfully
+app-1           | 2026-08-29 00:45:28,993 [INFO] app.services.audio_service: Converted /data/storage/voicemails/recordings_8_28_2026_7575828795Prayer by mpouillon@tbn.tv @ 7_34_30 PM.wav -> /data/storage/processed/recordings_8_28_2026_7575828795Prayer by mpouillon@tbn.tv @ 7_34_30 PM_converted.wav
+app-1           | 2026-08-29 00:45:29,048 [INFO] app.services.pipeline: Voicemail record created id=25391: 7575828795Prayer by mpouillon@tbn.tv @ 7_34_30 PM.wav
+app-1           | 2026-08-29 00:45:29,056 [INFO] app.services.pipeline: Campaign routing: vm 25391 → team 'Prayer' (id=1) via campaign='Prayer'
+app-1           | 2026-08-29 00:45:29,159 [INFO] faster_whisper: Processing audio with duration 10:06.340
+app-1           | 2026-08-29 00:45:30,289 [INFO] faster_whisper: VAD filter removed 00:57.668 of audio
+app-1           | 2026-08-29 00:45:30,734 [INFO] faster_whisper: Detected language 'en' with probability 1.00
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:31 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:31 +0000] "GET /recordings HTTP/1.1" 200 81006 "https://voice-ai.obtv.io/voicemails" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:31 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:33 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:33 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:24:35 | 200 |      13.878µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:24:35 | 200 |     147.615µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:24:45 | 200 |      39.515µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:24:45 | 200 |     435.639µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:24:55 | 200 |      41.056µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:24:55 | 200 |     458.999µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:25:05 | 200 |      24.859µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:25:05 | 200 |     221.835µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:25:15 | 200 |      13.528µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:25:15 | 200 |     132.885µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:25:25 | 200 |      33.848µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:25:25 | 200 |     245.033µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:25:35 | 200 |      17.841µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:25:35 | 200 |     139.259µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:25:45 | 200 |      24.115µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:25:45 | 200 |     378.688µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:25:55 | 200 |     255.497µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:25:55 | 200 |       760.3µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:26:06 | 200 |      28.645µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:26:06 | 200 |     377.678µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:26:16 | 200 |      21.892µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:26:16 | 200 |     280.788µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:26:26 | 200 |      27.596µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:26:26 | 200 |     309.162µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:26:36 | 200 |      22.857µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:26:36 | 200 |     332.745µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:26:46 | 200 |      14.687µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:26:46 | 200 |     124.915µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:33 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:37 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:37 +0000] "GET /recordings HTTP/1.1" 200 81006 "https://voice-ai.obtv.io/voicemails" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:37 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:40 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:40 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:40 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:43 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:43 +0000] "GET /recordings HTTP/1.1" 200 81006 "https://voice-ai.obtv.io/voicemails" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:43 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:47 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:47 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:47 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:50 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:50 +0000] "GET /recordings HTTP/1.1" 200 81006 "https://voice-ai.obtv.io/voicemails" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:50 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:45:53,153 [INFO] app.services.transcription_service: Transcribed '/data/storage/processed/recordings_8_28_2026_7575828795Prayer by mpouillon@tbn.tv @ 7_34_30 PM_converted.wav' in 24.1s — lang=en, segments=175
+app-1           | 2026-08-29 00:45:53,361 [INFO] app.services.audio_service: Extracted stereo channels from /data/storage/voicemails/recordings_8_28_2026_7575828795Prayer by mpouillon@tbn.tv @ 7_34_30 PM.wav
+app-1           | 2026-08-29 00:45:53,586 [INFO] app.services.pipeline: Stereo speaker labels unavailable for vm 25391: Stereo channels overlapped for a transcript turn; mixed transcript retained.
+app-1           | 2026-08-29 00:45:53,607 [INFO] app.services.pipeline: Processed voicemail id=25391: 7575828795Prayer by mpouillon@tbn.tv @ 7_34_30 PM.wav status=completed
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:54 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:54 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81518 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:54 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:45:55,375 [INFO] httpx2: HTTP Request: POST http://ollama:11434/v1/chat/completions "HTTP/1.1 200 OK"
+app-1           | 2026-08-29 00:45:55,379 [INFO] app.services.pipeline: AI summary for vm 25391: status=success in 1767 ms
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:56 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:56 +0000] "GET /recordings HTTP/1.1" 200 81153 "https://voice-ai.obtv.io/voicemails" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:45:56 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:45:58,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:46:28 UTC)" (scheduled at 2026-08-29 00:45:58.851737+00:00)
+ollama-1        | [GIN] 2026/06/06 - 01:26:56 | 200 |      15.051µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:26:56 | 200 |     141.826µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:27:06 | 200 |      18.622µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:27:06 | 200 |     129.898µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:27:16 | 200 |      49.864µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:27:16 | 200 |     368.206µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:27:26 | 200 |      13.756µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:27:26 | 200 |     125.078µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:27:36 | 200 |      20.724µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:27:36 | 200 |     228.349µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:27:46 | 200 |      19.105µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:27:46 | 200 |     215.362µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:27:56 | 200 |      78.697µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:27:56 | 200 |     176.677µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:28:06 | 200 |      12.967µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:28:06 | 200 |     119.036µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:28:17 | 200 |      14.171µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:28:17 | 200 |     140.739µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:28:27 | 200 |      20.473µs |       127.0.0.1 | HEAD     "/"
+app-1           | 2026-08-29 00:45:58,853 [INFO] app.services.sftp_watcher: SFTP watcher: 1 file(s) ready to process
+app-1           | 2026-08-29 00:45:58,854 [INFO] app.services.sftp_watcher: SFTP watcher: moved '4708108753Prayer by dfreeman@tbn.tv @ 7_39_57 PM.wav' → /data/storage/voicemails/recordings_8_28_2026_4708108753Prayer by dfreeman@tbn.tv @ 7_39_57 PM.wav
+app-1           | 2026-08-29 00:45:58,854 [INFO] app.services.sftp_watcher: SFTP watcher: submitted '4708108753Prayer by dfreeman@tbn.tv @ 7_39_57 PM.wav' to pipeline (caller='4708108753', agent='dfreeman@tbn.tv')
+app-1           | 2026-08-29 00:45:58,854 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:46:28 UTC)" executed successfully
+app-1           | 2026-08-29 00:45:58,942 [INFO] app.services.audio_service: Converted /data/storage/voicemails/recordings_8_28_2026_4708108753Prayer by dfreeman@tbn.tv @ 7_39_57 PM.wav -> /data/storage/processed/recordings_8_28_2026_4708108753Prayer by dfreeman@tbn.tv @ 7_39_57 PM_converted.wav
+app-1           | 2026-08-29 00:45:58,987 [INFO] app.services.pipeline: Voicemail record created id=25392: 4708108753Prayer by dfreeman@tbn.tv @ 7_39_57 PM.wav
+app-1           | 2026-08-29 00:45:58,992 [INFO] app.services.pipeline: Campaign routing: vm 25392 → team 'Prayer' (id=1) via campaign='Prayer'
+app-1           | 2026-08-29 00:45:59,092 [INFO] faster_whisper: Processing audio with duration 05:00.040
+app-1           | 2026-08-29 00:45:59,648 [INFO] faster_whisper: VAD filter removed 00:14.192 of audio
+app-1           | 2026-08-29 00:45:59,944 [INFO] faster_whisper: Detected language 'en' with probability 1.00
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:01 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:01 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:01 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:02 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:02 +0000] "GET /recordings HTTP/1.1" 200 81017 "https://voice-ai.obtv.io/voicemails" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:02 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:08 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:28:27 | 200 |     235.536µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:28:37 | 200 |       17.36µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:28:37 | 200 |     148.498µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:28:47 | 200 |      21.999µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:28:47 | 200 |     267.292µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:28:57 | 200 |      44.732µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:28:57 | 200 |      564.01µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:29:07 | 200 |      20.055µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:29:07 | 200 |     202.672µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:29:17 | 200 |      28.779µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:29:17 | 200 |     313.244µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:29:27 | 200 |        31.5µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:29:27 | 200 |     364.313µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:29:32 | 200 |  3.701629148s |      172.18.0.5 | POST     "/v1/chat/completions"
+ollama-1        | [GIN] 2026/06/06 - 01:29:37 | 200 |      29.028µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:29:37 | 200 |     379.513µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:29:47 | 200 |      14.363µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:29:47 | 200 |     210.643µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:29:57 | 200 |      34.786µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:29:57 | 200 |     360.412µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:08 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:08 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:08 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:14 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:15 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:15 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:15 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:20 +0000] "GET /recordings/poll HTTP/1.1" 200 62 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:46:20,972 [INFO] app.services.transcription_service: Transcribed '/data/storage/processed/recordings_8_28_2026_4708108753Prayer by dfreeman@tbn.tv @ 7_39_57 PM_converted.wav' in 21.98s — lang=en, segments=148
+app-1           | 2026-08-29 00:46:21,146 [INFO] app.services.audio_service: Extracted stereo channels from /data/storage/voicemails/recordings_8_28_2026_4708108753Prayer by dfreeman@tbn.tv @ 7_39_57 PM.wav
+app-1           | 2026-08-29 00:46:21,322 [INFO] app.services.pipeline: Stereo speaker labels unavailable for vm 25392: Stereo channels were not distinct for every transcript turn; mixed transcript retained.
+app-1           | 2026-08-29 00:46:21,341 [INFO] app.services.pipeline: Processed voicemail id=25392: 4708108753Prayer by dfreeman@tbn.tv @ 7_39_57 PM.wav status=completed
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:22 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:22 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:30:07 | 200 |       50.71µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:30:07 | 200 |      376.25µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:30:18 | 200 |      16.032µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:30:18 | 200 |     135.591µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:30:28 | 200 |      22.599µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:30:28 | 200 |     420.684µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:30:38 | 200 |      29.713µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:30:38 | 200 |     375.586µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:30:48 | 200 |      23.748µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:30:48 | 200 |     237.092µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:30:58 | 200 |      35.021µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:30:58 | 200 |     292.205µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:31:08 | 200 |      31.171µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:31:08 | 200 |     472.611µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:31:18 | 200 |      33.378µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:31:18 | 200 |     410.114µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:31:28 | 200 |      19.263µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:31:28 | 200 |     260.757µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:31:38 | 200 |      24.639µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:31:38 | 200 |     202.801µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:31:48 | 200 |      29.526µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:31:48 | 200 |     400.982µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:31:58 | 200 |      24.052µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:31:58 | 200 |     285.324µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:32:08 | 200 |      25.475µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:32:08 | 200 |     251.374µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:32:18 | 200 |      16.445µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:32:18 | 200 |      152.15µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:32:29 | 200 |      27.816µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:32:29 | 200 |     309.898µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:32:39 | 200 |      39.682µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:32:39 | 200 |     385.882µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:32:49 | 200 |      43.422µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:32:49 | 200 |     348.406µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:32:59 | 200 |      50.443µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:32:59 | 200 |     508.768µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:22 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:46:24,029 [INFO] httpx2: HTTP Request: POST http://ollama:11434/v1/chat/completions "HTTP/1.1 200 OK"
+app-1           | 2026-08-29 00:46:24,042 [INFO] app.services.pipeline: AI summary for vm 25392: status=success in 2688 ms
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:26 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:27 +0000] "GET /recordings HTTP/1.1" 200 81198 "https://voice-ai.obtv.io/voicemails" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:27 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:46:28,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:46:58 UTC)" (scheduled at 2026-08-29 00:46:28.851737+00:00)
+app-1           | 2026-08-29 00:46:28,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:46:58 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:29 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:29 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:29 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:33 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:36 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:36 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:36 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:39 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:43 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:43 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:43 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:45 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:50 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:50 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:50 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:51 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:57 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:57 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:57 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:46:57 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:46:58,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:47:28 UTC)" (scheduled at 2026-08-29 00:46:58.851737+00:00)
+app-1           | 2026-08-29 00:46:58,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:47:28 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:03 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:04 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:04 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:04 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:09 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:11 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:11 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:11 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:15 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:18 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:18 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:18 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:22 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:25 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:26 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:26 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:28 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:47:28,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:47:58 UTC)" (scheduled at 2026-08-29 00:47:28.851737+00:00)
+app-1           | 2026-08-29 00:47:28,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:47:58 UTC)" executed successfully
+ollama-1        | [GIN] 2026/06/06 - 01:33:09 | 200 |      17.025µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:33:09 | 200 |     254.144µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:33:19 | 200 |      18.402µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:33:19 | 200 |     205.453µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:33:29 | 200 |      20.101µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:33:29 | 200 |     230.794µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:33:39 | 200 |      33.829µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:33:39 | 200 |     575.502µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:33:49 | 200 |      54.129µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:33:49 | 200 |     459.594µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:33:59 | 200 |       25.52µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:33:59 | 200 |     381.709µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:34:09 | 200 |      65.862µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:34:09 | 200 |     560.112µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:34:19 | 200 |       53.26µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:34:19 | 200 |     611.285µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:34:29 | 200 |      13.615µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:34:29 | 200 |     193.279µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:34:40 | 200 |      12.464µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:34:40 | 200 |     196.278µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:34:50 | 200 |      13.867µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:34:50 | 200 |     162.324µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:35:00 | 200 |      38.759µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:35:00 | 200 |     256.632µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:35:10 | 200 |      32.371µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:35:10 | 200 |     304.055µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:35:20 | 200 |      17.234µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:35:20 | 200 |     189.277µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:35:30 | 200 |      16.585µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:35:30 | 200 |     255.819µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:35:40 | 200 |       36.29µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:35:40 | 200 |     416.755µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:35:50 | 200 |      36.477µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:35:50 | 200 |     455.555µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:36:00 | 200 |      18.025µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:36:00 | 200 |     169.365µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:36:10 | 200 |      27.102µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:36:10 | 200 |     184.556µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:36:20 | 200 |      15.669µs |       127.0.0.1 | HEAD     "/"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:32 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:32 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:32 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:34 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:39 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:39 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:39 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:40 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:46 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:46 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:47 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:47 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:52 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:53 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:53 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:53 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:47:55,698 [INFO] asyncssh: [conn=43577] Accepted SSH client connection
+app-1           | 2026-08-29 00:47:55,699 [INFO] asyncssh: [conn=43577]   Local address: 172.18.0.5, port 2222
+app-1           | 2026-08-29 00:47:55,699 [INFO] asyncssh: [conn=43577]   Peer address: 193.24.211.204, port 34932
+ollama-1        | [GIN] 2026/06/06 - 01:36:20 | 200 |     225.556µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 2026-08-29 00:47:55,699 [INFO] app.services.sftp_server: SFTP: connection from 193.24.211.204:34932
+ollama-1        | [GIN] 2026/06/06 - 01:36:30 | 200 |      35.403µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:36:30 | 200 |     365.445µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:36:40 | 200 |      53.653µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:36:40 | 200 |     426.223µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 2026-08-29 00:47:56,372 [INFO] asyncssh: [conn=43577] Beginning auth for user admin
+app-1           | 2026-08-29 00:47:56,374 [WARNING] app.services.sftp_server: SFTP: unknown user 'admin' — will fail all auth methods
+app-1           | 2026-08-29 00:47:56,374 [WARNING] app.services.sftp_server: SFTP: password auth failed for 'admin'
+app-1           | 2026-08-29 00:47:56,673 [INFO] app.services.webhook_service: SendGrid webhook: from='Prayer VM <prayervm@tbn.tv>', subject='FW: New Voice Message from WIRELESS CALLER (405) 826-4583 on 08/28/2026 5:47 PM', attachments=0
+app-1           | 2026-08-29 00:47:56,690 [INFO] app.services.webhook_service: Raw email parse: found 1 nested audio part(s)
+app-1           | 2026-08-29 00:47:56,690 [INFO] app.services.webhook_service: Saved nested audio part: /data/storage/voicemails/_sg_20260829004756673442_PrayerVMprayervmtbnt_voic_14058264583-0828-174715.mp3 (409005 bytes)
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:56 +0000] "POST /api/webhook/inbound HTTP/1.1" 200 77 "-" "Sendlib/1.0"
+app-1           | 2026-08-29 00:47:56,752 [INFO] app.services.audio_service: Converted /data/storage/voicemails/_sg_20260829004756673442_PrayerVMprayervmtbnt_voic_14058264583-0828-174715.mp3 -> /data/storage/processed/_sg_20260829004756673442_PrayerVMprayervmtbnt_voic_14058264583-0828-174715_converted.wav
+app-1           | 2026-08-29 00:47:56,803 [INFO] app.services.pipeline: Voicemail record created id=25393: 14058264583-0828-174715.mp3
+app-1           | 2026-08-29 00:47:56,809 [INFO] app.services.routing_service: Routed voicemail id=25393 to team_id=1 via rule id=1 (recipient_email='prayer@mail3.opscal.io')
+app-1           | 2026-08-29 00:47:56,899 [INFO] faster_whisper: Processing audio with duration 01:42.000
+app-1           | 2026-08-29 00:47:57,091 [INFO] faster_whisper: VAD filter removed 00:14.224 of audio
+app-1           | 2026-08-29 00:47:57,288 [INFO] faster_whisper: Detected language 'en' with probability 1.00
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:47:58 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:47:58,851 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:48:28 UTC)" (scheduled at 2026-08-29 00:47:58.851737+00:00)
+app-1           | 2026-08-29 00:47:58,852 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:48:28 UTC)" executed successfully
+app-1           | 2026-08-29 00:47:59,996 [INFO] app.services.transcription_service: Transcribed '/data/storage/processed/_sg_20260829004756673442_PrayerVMprayervmtbnt_voic_14058264583-0828-174715_converted.wav' in 3.19s — lang=en, segments=22
+app-1           | 2026-08-29 00:48:00,011 [INFO] app.services.pipeline: Processed voicemail id=25393: 14058264583-0828-174715.mp3 status=completed
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:00 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:01 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:01 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:48:01,746 [INFO] httpx2: HTTP Request: POST http://ollama:11434/v1/chat/completions "HTTP/1.1 200 OK"
+app-1           | 2026-08-29 00:48:01,758 [INFO] app.services.pipeline: AI summary for vm 25393: status=success in 1734 ms
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:04 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:07 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:07 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:07 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:10 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:14 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:36:51 | 200 |      14.038µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:36:51 | 200 |     176.001µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:37:01 | 200 |      47.756µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:37:01 | 200 |     490.494µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:37:11 | 200 |      30.039µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:37:11 | 200 |     352.709µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:37:21 | 200 |      31.099µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:37:21 | 200 |     348.972µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:37:31 | 200 |      17.188µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:37:31 | 200 |     177.115µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:37:41 | 200 |       42.55µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:37:41 | 200 |     430.179µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:37:51 | 200 |      26.333µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:37:51 | 200 |     285.966µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:38:01 | 200 |      36.885µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:38:01 | 200 |     428.719µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:38:11 | 200 |      39.493µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:38:11 | 200 |     475.621µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:38:21 | 200 |      25.678µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:38:21 | 200 |     271.674µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:38:31 | 200 |       29.82µs |       127.0.0.1 | HEAD     "/"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:14 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:14 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:16 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:21 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:21 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:22 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:22 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:28 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:48:28,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:48:58 UTC)" (scheduled at 2026-08-29 00:48:28.851737+00:00)
+app-1           | 2026-08-29 00:48:28,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:48:58 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:29 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:29 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:29 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:35 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:35 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:38:31 | 200 |     343.634µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:38:41 | 200 |      21.881µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:38:41 | 200 |     225.504µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:38:51 | 200 |      43.437µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:38:51 | 200 |     502.363µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:39:02 | 200 |      25.092µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:39:02 | 200 |      296.06µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:39:12 | 200 |      23.308µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:39:12 | 200 |     276.036µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:39:22 | 200 |      22.417µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:39:22 | 200 |     224.687µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:39:32 | 200 |      65.655µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:39:32 | 200 |     805.437µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:39:42 | 200 |      20.813µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:39:42 | 200 |     180.829µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:39:52 | 200 |      46.369µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:39:52 | 200 |     474.313µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:40:02 | 200 |      12.927µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:40:02 | 200 |     111.071µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:40:12 | 200 |      17.024µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:40:12 | 200 |     176.035µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:40:22 | 200 |      14.214µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:40:22 | 200 |     139.775µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:40:32 | 200 |      14.991µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:40:32 | 200 |     136.917µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:35 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:35 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:40:42 | 200 |      38.657µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:40:42 | 200 |      474.26µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:40:52 | 200 |      43.852µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:40:52 | 200 |     371.711µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:41:03 | 200 |      40.906µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:41:03 | 200 |      474.01µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:41:13 | 200 |      14.842µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:41:13 | 200 |     129.323µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:41:23 | 200 |        13.5µs |       127.0.0.1 | HEAD     "/"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:41 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:42 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:42 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:43 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:47 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:49 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:49 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:49 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:53 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+ollama-1        | [GIN] 2026/06/06 - 01:41:23 | 200 |      183.52µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:41:33 | 200 |      28.363µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:41:33 | 200 |     470.486µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:41:43 | 200 |     170.085µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:41:43 | 200 |     316.835µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:41:53 | 200 |      14.156µs |       127.0.0.1 | HEAD     "/"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:56 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:56 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:41:53 | 200 |     141.587µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:42:03 | 200 |      17.612µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:42:03 | 200 |     174.413µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:42:13 | 200 |      25.852µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:42:13 | 200 |     292.671µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:42:23 | 200 |      18.646µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:42:23 | 200 |     188.698µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:42:33 | 200 |      52.671µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:42:33 | 200 |     746.068µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:42:43 | 200 |      51.977µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:42:43 | 200 |     596.801µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:42:53 | 200 |      14.682µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:42:53 | 200 |     179.162µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:43:04 | 200 |      29.798µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:43:04 | 200 |     297.042µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:43:14 | 200 |      29.269µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:43:14 | 200 |     278.887µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:43:24 | 200 |      22.924µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:43:24 | 200 |     229.976µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:43:34 | 200 |      22.537µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:43:34 | 200 |     257.451µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:43:44 | 200 |      30.279µs |       127.0.0.1 | HEAD     "/"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:56 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:48:58,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:49:28 UTC)" (scheduled at 2026-08-29 00:48:58.851737+00:00)
+app-1           | 2026-08-29 00:48:58,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:49:28 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:48:59 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:03 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:03 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:04 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:05 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+ollama-1        | [GIN] 2026/06/06 - 01:43:44 | 200 |     428.681µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:10 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:10 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:11 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:11 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:17 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:17 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:17 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:18 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:49:22,745 [INFO] asyncssh: [conn=43578] Accepted SSH client connection
+app-1           | 2026-08-29 00:49:22,746 [INFO] asyncssh: [conn=43578]   Local address: 172.18.0.5, port 2222
+app-1           | 2026-08-29 00:49:22,746 [INFO] asyncssh: [conn=43578]   Peer address: 195.178.110.137, port 17100
+app-1           | 2026-08-29 00:49:22,746 [INFO] app.services.sftp_server: SFTP: connection from 195.178.110.137:17100
+app-1           | 2026-08-29 00:49:23,186 [INFO] asyncssh: [conn=43578] Beginning auth for user root
+app-1           | 2026-08-29 00:49:23,188 [WARNING] app.services.sftp_server: SFTP: unknown user 'root' — will fail all auth methods
+app-1           | 2026-08-29 00:49:23,335 [WARNING] app.services.sftp_server: SFTP: password auth failed for 'root'
+app-1           | 2026-08-29 00:49:23,513 [WARNING] app.services.sftp_server: SFTP: connection closed with error: Connection lost
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:23 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+ollama-1        | [GIN] 2026/06/06 - 01:43:54 | 200 |      24.332µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:43:54 | 200 |     138.283µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:44:04 | 200 |       21.27µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:44:04 | 200 |     228.713µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:44:14 | 200 |      27.938µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:44:14 | 200 |     366.481µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:44:24 | 200 |      47.538µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:44:24 | 200 |     483.613µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:44:34 | 200 |      13.774µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:44:34 | 200 |     128.729µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:44:44 | 200 |      14.963µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:44:44 | 200 |     160.696µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:44:54 | 200 |      17.999µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:44:54 | 200 |     131.614µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:45:05 | 200 |      22.727µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:45:05 | 200 |       228.1µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:45:15 | 200 |      27.757µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:45:15 | 200 |     284.168µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:45:25 | 200 |       39.77µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:45:25 | 200 |     452.896µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:45:35 | 200 |      22.914µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:45:35 | 200 |     218.293µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:45:45 | 200 |      16.411µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:45:45 | 200 |     330.251µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:45:55 | 200 |      20.793µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:45:55 | 200 |     346.858µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:46:05 | 200 |      30.751µs |       127.0.0.1 | HEAD     "/"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:24 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:24 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:24 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:49:28,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:49:58 UTC)" (scheduled at 2026-08-29 00:49:28.851737+00:00)
+app-1           | 2026-08-29 00:49:28,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:49:58 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:30 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:31 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:31 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:31 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:36 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:38 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:39 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:39 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:42 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:45 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:46:05 | 200 |     286.922µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:46:15 | 200 |      18.697µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:46:15 | 200 |     169.966µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:46:25 | 200 |      46.668µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:46:25 | 200 |     382.875µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:46:35 | 200 |       49.03µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:46:35 | 200 |      586.88µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:46:45 | 200 |          30µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:46:45 | 200 |     306.549µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:46:56 | 200 |       18.59µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:46:56 | 200 |     205.676µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:47:06 | 200 |      28.587µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:47:06 | 200 |     331.967µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:47:16 | 200 |      30.751µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:47:16 | 200 |     356.564µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:47:26 | 200 |      20.524µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:47:26 | 200 |     256.221µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:47:36 | 200 |      18.586µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:47:36 | 200 |     245.032µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:47:46 | 200 |     378.598µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:47:46 | 200 |     372.582µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:47:56 | 200 |      21.036µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:47:56 | 200 |     385.045µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:48:06 | 200 |      43.965µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:48:06 | 200 |     529.109µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:45 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:45 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:48 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:52 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:52 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:52 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:54 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:49:58,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:50:28 UTC)" (scheduled at 2026-08-29 00:49:58.851737+00:00)
+app-1           | 2026-08-29 00:49:58,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:50:28 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:59 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:59 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:49:59 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:00 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:06 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:06 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:06 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:06 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:12 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:13 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:13 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:13 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:18 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:20 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:20 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:20 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:24 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:27 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:48:16 | 200 |      29.077µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:48:16 | 200 |     443.965µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:48:26 | 200 |      53.683µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:48:26 | 200 |     661.789µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:48:36 | 200 |       25.71µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:48:36 | 200 |     201.461µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:48:46 | 200 |      13.913µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:48:46 | 200 |     132.839µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:48:57 | 200 |      87.836µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:48:57 | 200 |     571.109µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:49:07 | 200 |      14.157µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:49:07 | 200 |     124.824µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:49:17 | 200 |      53.833µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:49:17 | 200 |     527.295µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:49:27 | 200 |      42.812µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:49:27 | 200 |     696.202µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:49:37 | 200 |      39.154µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:49:37 | 200 |     469.282µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:27 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:27 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:50:28,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:50:58 UTC)" (scheduled at 2026-08-29 00:50:28.851737+00:00)
+app-1           | 2026-08-29 00:50:28,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:50:58 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:30 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:34 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:35 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:35 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:36 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:41 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:41 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:41 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:43 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:48 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:49:47 | 200 |       96.52µs |       127.0.0.1 | HEAD     "/"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:48 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:48 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:49 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 2026-08-29 00:50:53,915 [INFO] asyncssh: [conn=43579] Accepted SSH client connection
+app-1           | 2026-08-29 00:50:53,916 [INFO] asyncssh: [conn=43579]   Local address: 172.18.0.5, port 2222
+app-1           | 2026-08-29 00:50:53,916 [INFO] asyncssh: [conn=43579]   Peer address: 198.105.202.150, port 19482
+app-1           | 2026-08-29 00:50:53,916 [INFO] app.services.sftp_server: SFTP: connection from 198.105.202.150:19482
+app-1           | 2026-08-29 00:50:54,279 [INFO] asyncssh: [conn=43579] Beginning auth for user five9
+app-1           | 2026-08-29 00:50:54,434 [INFO] app.services.sftp_server: SFTP: 'five9' authenticated (password)
+app-1           | 2026-08-29 00:50:54,434 [INFO] asyncssh: [conn=43579] Auth for user five9 succeeded
+app-1           | 2026-08-29 00:50:54,511 [INFO] asyncssh: [conn=43579, chan=0] New SSH session requested
+app-1           | 2026-08-29 00:50:54,588 [INFO] asyncssh: [conn=43579, chan=0]   Subsystem: sftp
+app-1           | 2026-08-29 00:50:54,589 [INFO] asyncssh.sftp: [conn=43579, chan=0] Starting SFTP server
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:55 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:55 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:56 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:50:56 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 2026-08-29 00:50:56,800 [INFO] asyncssh: [conn=43579, chan=0] Received channel close
+app-1           | 2026-08-29 00:50:56,801 [INFO] asyncssh: [conn=43579, chan=0] Channel closed
+ollama-1        | [GIN] 2026/06/06 - 01:49:47 | 200 |     757.072µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:49:57 | 200 |        63.1µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:49:57 | 200 |     581.511µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:50:07 | 200 |     100.395µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:50:07 | 200 |     608.641µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:50:17 | 200 |      16.992µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:50:17 | 200 |     174.909µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:50:27 | 200 |      24.701µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:50:27 | 200 |     371.746µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:50:37 | 200 |       68.41µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:50:37 | 200 |     866.979µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:50:47 | 200 |       25.92µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:50:47 | 200 |     309.326µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:50:58 | 200 |       25.53µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:50:58 | 200 |     285.301µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:51:08 | 200 |      25.506µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:51:08 | 200 |      260.98µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:51:18 | 200 |      14.736µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:51:18 | 200 |     132.341µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:51:28 | 200 |      22.975µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:51:28 | 200 |     229.807µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:51:38 | 200 |      41.648µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:51:38 | 200 |     418.121µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:51:48 | 200 |      54.781µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:51:48 | 200 |     630.234µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:51:58 | 200 |      45.663µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:51:58 | 200 |     431.116µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:52:08 | 200 |       16.78µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:52:08 | 200 |     231.539µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:52:18 | 200 |      16.609µs |       127.0.0.1 | HEAD     "/"
+app-1           | 2026-08-29 00:50:56,801 [INFO] asyncssh.sftp: [conn=43579, chan=0] SFTP server exited
+app-1           | 2026-08-29 00:50:56,801 [INFO] asyncssh: [conn=43579, chan=0] Closing channel
+app-1           | 2026-08-29 00:50:56,801 [WARNING] app.services.sftp_server: SFTP: connection closed with error: Connection lost
+app-1           | 2026-08-29 00:50:58,852 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:51:28 UTC)" (scheduled at 2026-08-29 00:50:58.851737+00:00)
+app-1           | 2026-08-29 00:50:58,853 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-08-29 00:51:28 UTC)" executed successfully
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:01 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:02 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:03 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:03 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:07 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:09 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:09 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:09 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:13 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:16 +0000] "GET /recordings/poll HTTP/1.1" 200 61 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:16 +0000] "GET /recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7 HTTP/1.1" 200 81555 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:52:18 | 200 |     202.879µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:52:28 | 200 |      23.125µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:52:28 | 200 |     293.366µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:52:38 | 200 |      14.613µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:52:38 | 200 |     204.205µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:52:48 | 200 |      22.627µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:52:48 | 200 |         207µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:52:59 | 200 |      19.803µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:52:59 | 200 |     232.989µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 2026-08-29 00:51:16,825 [INFO] asyncssh: [conn=43580] Accepted SSH client connection
+app-1           | 2026-08-29 00:51:16,826 [INFO] asyncssh: [conn=43580]   Local address: 172.18.0.5, port 2222
+app-1           | 2026-08-29 00:51:16,826 [INFO] asyncssh: [conn=43580]   Peer address: 193.24.211.204, port 24113
+app-1           | 2026-08-29 00:51:16,826 [INFO] app.services.sftp_server: SFTP: connection from 193.24.211.204:24113
+app-1           | 192.168.200.193 - - [29/Aug/2026:00:51:16 +0000] "GET /static/logo.png HTTP/1.1" 304 0 "https://voice-ai.obtv.io/recordings?q=&agent=dfreeman@tbn.tv&team=&date_from=&date_to=&page=7" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+ollama-1        | [GIN] 2026/06/06 - 01:53:09 | 200 |      70.835µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:53:09 | 200 |     853.395µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:53:19 | 200 |      23.298µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:53:19 | 200 |     318.962µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:53:29 | 200 |      40.678µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:53:29 | 200 |     331.533µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/06/06 - 01:53:39 | 200 |      27.574µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/06/06 - 01:53:39 | 200 |     308.996µs |       127.0.0.1 | GET      "/api/tags"
+client_loop: send disconnect: Connection reset
+PS C:\Users\TBN> ssh obtv-admin@192.168.202.62
+ssh: connect to host 192.168.202.62 port 22: Connection timed out
+PS C:\Users\TBN>
+PS C:\Users\TBN> ping 192.168.202
+
+Pinging 192.168.0.202 with 32 bytes of data:
+Control-C
+PS C:\Users\TBN> ping 192.168.202.62
+
+Pinging 192.168.202.62 with 32 bytes of data:
+Request timed out.
+Request timed out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 192.168.202.62:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+PS C:\Users\TBN> ping 192.168.202.62
+
+Pinging 192.168.202.62 with 32 bytes of data:
+Reply from 192.168.202.62: bytes=32 time<1ms TTL=64
+Reply from 192.168.202.62: bytes=32 time<1ms TTL=64
+Reply from 192.168.202.62: bytes=32 time<1ms TTL=64
+Reply from 192.168.202.62: bytes=32 time<1ms TTL=64
+
+Ping statistics for 192.168.202.62:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+PS C:\Users\TBN> ssh obtv-admin@192.168.202.62
+obtv-admin@192.168.202.62's password:
+Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-138-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+This system has been minimized by removing packages and content that are
+not required on a system that users do not log into.
+
+To restore this content, you can run the 'unminimize' command.
+
+15 updates could not be installed automatically. For more details,
+see /var/log/unattended-upgrades/unattended-upgrades.log
+Last login: Wed Sep  2 01:51:15 2026 from 192.168.203.219
+obtv-admin@voiceai-svr1:~$ cd artifacts/voiceintel/
+-bash: cd: artifacts/voiceintel/: No such file or directory
+obtv-admin@voiceai-svr1:~$ cat .env
+cat: .env: No such file or directory
+obtv-admin@voiceai-svr1:~$ ls
+Voiceintel
+obtv-admin@voiceai-svr1:~$ cd Voiceintel/
+obtv-admin@voiceai-svr1:~/Voiceintel$ cat .env
+cat: .env: No such file or directory
+obtv-admin@voiceai-svr1:~/Voiceintel$ ls
+artifacts        lib      package.json    pnpm-workspace.yaml  replit.md   scripts             tsconfig.json
+attached_assets  main.py  pnpm-lock.yaml  pyproject.toml       replit.nix  tsconfig.base.json  uv.lock
+obtv-admin@voiceai-svr1:~/Voiceintel$ cd artifacts/voiceintel/
+obtv-admin@voiceai-svr1:~/Voiceintel/artifacts/voiceintel$ cat .env
+# ── VoiceIntel .env ──────────────────────────────────────────────────────────
+# Generated by install.sh on Wed Apr 29 23:50:02 UTC 2026
+# Do not commit this file to version control.
+
+PORT=5000
+WHISPER_MODEL=large-v3
+SESSION_SECRET=ba3250a10c37391951ed86a6d73f25b5e22252e09f997e76
+DB_PASSWORD=9b28c992f78f69c3
+
+
+DISPLAY_TZ=America/Chicago
+
+SFTP_ENABLED=true
+SFTP_PORT=2222
+SFTP_USERNAME=five9
+SFTP_PASSWORD=TBN@dmin!!
+obtv-admin@voiceai-svr1:~/Voiceintel/artifacts/voiceintel$ docker compose down
+WARN[0000] /home/obtv-admin/Voiceintel/artifacts/voiceintel/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion
+[+] down 5/5
+ ✔ Container voiceintel-app-1          Removed                                                                  1.2s
+ ✔ Container voiceintel-model-warmer-1 Removed                                                                  0.1s
+ ✔ Container voiceintel-ollama-1       Removed                                                                  0.3s
+ ✔ Container voiceintel-db-1           Removed                                                                  0.4s
+ ✔ Network voiceintel_default          Removed                                                                  0.2s
+obtv-admin@voiceai-svr1:~/Voiceintel/artifacts/voiceintel$ docker compose up -d
+WARN[0000] /home/obtv-admin/Voiceintel/artifacts/voiceintel/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion
+[+] up 5/5
+ ✔ Network voiceintel_default          Created                                                                  0.1s
+ ✔ Container voiceintel-ollama-1       Healthy                                                                  6.2s
+ ✔ Container voiceintel-db-1           Healthy                                                                  5.7s
+ ✔ Container voiceintel-model-warmer-1 Started                                                                  6.2s
+ ✔ Container voiceintel-app-1          Started                                                                  6.0s
+obtv-admin@voiceai-svr1:~/Voiceintel/artifacts/voiceintel$ docker compose logs -f
+WARN[0000] /home/obtv-admin/Voiceintel/artifacts/voiceintel/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion
+model-warmer-1  | phi3:mini already present, skipping pull
+model-warmer-1  | Warming phi3:mini into memory (keep_alive=-1)...
+model-warmer-1  | Warm-up complete.
+db-1            |
+db-1            | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1            |
+db-1            | 2026-09-02 02:00:41.996 UTC [1] LOG:  starting PostgreSQL 16.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1            | 2026-09-02 02:00:41.996 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1            | 2026-09-02 02:00:41.996 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1            | 2026-09-02 02:00:42.008 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1            | 2026-09-02 02:00:42.022 UTC [29] LOG:  database system was shut down at 2026-09-02 02:00:33 UTC
+db-1            | 2026-09-02 02:00:42.049 UTC [1] LOG:  database system is ready to accept connections
+ollama-1        | time=2026-09-02T02:00:42.075Z level=INFO source=routes.go:1762 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://0.0.0.0:11434 OLLAMA_KEEP_ALIVE:2562047h47m16.854775807s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MODELS:/root/.ollama/models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NEW_ENGINE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:false ROCR_VISIBLE_DEVICES: http_proxy: https_proxy: no_proxy:]"
+ollama-1        | time=2026-09-02T02:00:42.075Z level=INFO source=routes.go:1764 msg="Ollama cloud disabled: false"
+ollama-1        | time=2026-09-02T02:00:42.075Z level=INFO source=images.go:517 msg="total blobs: 5"
+ollama-1        | time=2026-09-02T02:00:42.075Z level=INFO source=images.go:524 msg="total unused blobs removed: 0"
+ollama-1        | time=2026-09-02T02:00:42.075Z level=INFO source=routes.go:1820 msg="Listening on [::]:11434 (version 0.22.0)"
+ollama-1        | time=2026-09-02T02:00:42.076Z level=INFO source=runner.go:67 msg="discovering available GPUs..."
+ollama-1        | time=2026-09-02T02:00:42.077Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 46351"
+ollama-1        | time=2026-09-02T02:00:42.163Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 39301"
+ollama-1        | time=2026-09-02T02:00:42.220Z level=INFO source=runner.go:106 msg="experimental Vulkan support disabled.  To enable, set OLLAMA_VULKAN=1"
+ollama-1        | time=2026-09-02T02:00:42.220Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 34825"
+app-1           | [2026-09-02 02:00:47 +0000] [1] [INFO] Starting gunicorn 23.0.0
+app-1           | [2026-09-02 02:00:47 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+ollama-1        | time=2026-09-02T02:00:42.306Z level=INFO source=types.go:42 msg="inference compute" id=GPU-cab9ee49-2a14-c47c-fbfd-eb46cf1bce4b filter_id="" library=CUDA compute=8.9 name=CUDA0 description="NVIDIA GeForce RTX 4070" libdirs=ollama,cuda_v12 driver=12.2 pci_id=0000:01:00.0 type=discrete total="12.0 GiB" available="11.7 GiB"
+app-1           | [2026-09-02 02:00:47 +0000] [1] [INFO] Using worker: gthread
+app-1           | [2026-09-02 02:00:47 +0000] [51] [INFO] Booting worker with pid: 51
+ollama-1        | time=2026-09-02T02:00:42.306Z level=INFO source=routes.go:1870 msg="vram-based default context" total_vram="12.0 GiB" default_num_ctx=4096
+ollama-1        | [GIN] 2026/09/02 - 02:00:47 | 200 |      92.023µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:00:47 | 200 |     710.038µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 2026-09-02 02:00:47,738 [INFO] alembic.runtime.plugins: setup plugin alembic.autogenerate.schemas
+app-1           | 2026-09-02 02:00:47,739 [INFO] alembic.runtime.plugins: setup plugin alembic.autogenerate.tables
+app-1           | 2026-09-02 02:00:47,739 [INFO] alembic.runtime.plugins: setup plugin alembic.autogenerate.types
+app-1           | 2026-09-02 02:00:47,739 [INFO] alembic.runtime.plugins: setup plugin alembic.autogenerate.constraints
+app-1           | 2026-09-02 02:00:47,739 [INFO] alembic.runtime.plugins: setup plugin alembic.autogenerate.defaults
+app-1           | 2026-09-02 02:00:47,739 [INFO] alembic.runtime.plugins: setup plugin alembic.autogenerate.comments
+ollama-1        | [GIN] 2026/09/02 - 02:00:47 | 200 |      14.405µs |      172.18.0.5 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:00:47 | 200 |     137.621µs |      172.18.0.5 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/09/02 - 02:00:47 | 200 |      18.529µs |      172.18.0.5 | HEAD     "/"
+app-1           | 2026-09-02 02:00:47,739 [INFO] alembic.runtime.plugins: setup plugin alembic.autogenerate.checkconstraint_byname
+app-1           | 2026-09-02 02:00:47,768 [INFO] app: Display timezone: America/Chicago
+ollama-1        | [GIN] 2026/09/02 - 02:00:57 | 200 |      66.227µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:00:57 | 200 |     820.827µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 2026-09-02 02:00:47,835 [INFO] app: Schema guard: applied 'ALTER TABLE insights ALTER COLUMN ai_intent TYPE TEXT'
+app-1           | 2026-09-02 02:00:47,987 [INFO] app: Five9 recording backfill: normalized source=0, repaired agent=0, team=0, time=43
+app-1           | 2026-09-02 02:00:47,999 [INFO] apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+app-1           | 2026-09-02 02:00:47,999 [INFO] apscheduler.scheduler: Added job "_start_insights_scheduler.<locals>._job" to job store "default"
+app-1           | 2026-09-02 02:00:47,999 [INFO] apscheduler.scheduler: Scheduler started
+app-1           | 2026-09-02 02:00:47,999 [INFO] app: AI insights scheduler started — runs every 1 hour
+app-1           | /usr/local/lib/python3.11/site-packages/asyncssh/crypto/cipher.py:29: CryptographyDeprecationWarning: ARC4 has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.ARC4 and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+app-1           |   from cryptography.hazmat.primitives.ciphers.algorithms import AES, ARC4
+ollama-1        | [GIN] 2026/09/02 - 02:01:07 | 200 |      22.549µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:01:07 | 200 |     282.592µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/09/02 - 02:01:17 | 200 |      14.352µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:01:17 | 200 |     139.086µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/09/02 - 02:01:27 | 200 |      17.942µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:01:27 | 200 |     175.432µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/09/02 - 02:01:37 | 200 |      37.434µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:01:37 | 200 |     412.338µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | /usr/local/lib/python3.11/site-packages/asyncssh/crypto/cipher.py:30: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+app-1           |   from cryptography.hazmat.primitives.ciphers.algorithms import TripleDES
+app-1           | 2026-09-02 02:00:48,065 [INFO] app.services.sftp_server: SFTP: loaded host key from /data/storage/sftp_host_key
+app-1           | 2026-09-02 02:00:48,065 [INFO] app.services.sftp_server: SFTP: server thread started (port=2222, user='five9')
+app-1           | 2026-09-02 02:00:48,065 [INFO] apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+app-1           | 2026-09-02 02:00:48,065 [INFO] apscheduler.scheduler: Added job "_start_sftp_watcher.<locals>._job" to job store "default"
+app-1           | 2026-09-02 02:00:48,065 [INFO] apscheduler.scheduler: Scheduler started
+app-1           | 2026-09-02 02:00:48,066 [INFO] app: SFTP watcher scheduler started — scans sftp_incoming/ every 30 s
+app-1           | 2026-09-02 02:00:48,067 [INFO] asyncssh: Creating SSH listener on port 2222
+app-1           | 2026-09-02 02:00:48,069 [INFO] app.services.sftp_server: SFTP: server listening on port 2222 (user='five9')
+app-1           | 2026-09-02 02:00:48,215 [INFO] app.services.transcription_service: CUDA available — using GPU for transcription
+app-1           | 2026-09-02 02:00:48,215 [INFO] app.services.transcription_service: Loading Whisper model 'large-v3' on cuda (float16) with 32 CPU threads
+app-1           | 2026-09-02 02:01:01,730 [INFO] app.services.transcription_service: Whisper model loaded successfully
+app-1           | 2026-09-02 02:01:18,067 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-09-02 02:01:18 UTC)" (scheduled at 2026-09-02 02:01:18.065575+00:00)
+app-1           | 2026-09-02 02:01:18,069 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-09-02 02:01:48 UTC)" executed successfully
+ollama-1        | [GIN] 2026/09/02 - 02:01:47 | 200 |      28.761µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:01:47 | 200 |     321.713µs |       127.0.0.1 | GET      "/api/tags"
+app-1           | 2026-09-02 02:01:48,066 [INFO] apscheduler.executors.default: Running job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-09-02 02:02:18 UTC)" (scheduled at 2026-09-02 02:01:48.065575+00:00)
+app-1           | 2026-09-02 02:01:48,067 [INFO] apscheduler.executors.default: Job "_start_sftp_watcher.<locals>._job (trigger: interval[0:00:30], next run at: 2026-09-02 02:02:18 UTC)" executed successfully
+ollama-1        | time=2026-09-02T02:01:48.579Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 39725"
+ollama-1        | time=2026-09-02T02:01:48.638Z level=WARN source=cpu_linux.go:130 msg="failed to parse CPU allowed micro secs" error="strconv.ParseInt: parsing \"max\": invalid syntax"
+ollama-1        | llama_model_loader: loaded meta data with 36 key-value pairs and 197 tensors from /root/.ollama/models/blobs/sha256-633fc5be925f9a484b61d6f9b9a78021eeb462100bd557309f01ba84cac26adf (version GGUF V3 (latest))
+ollama-1        | llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+ollama-1        | llama_model_loader: - kv   0:                       general.architecture str              = phi3
+ollama-1        | llama_model_loader: - kv   1:                               general.type str              = model
+ollama-1        | llama_model_loader: - kv   2:                               general.name str              = Phi 3 Mini 128k Instruct
+ollama-1        | llama_model_loader: - kv   3:                           general.finetune str              = 128k-instruct
+ollama-1        | llama_model_loader: - kv   4:                           general.basename str              = Phi-3
+ollama-1        | llama_model_loader: - kv   5:                         general.size_label str              = mini
+ollama-1        | llama_model_loader: - kv   6:                            general.license str              = mit
+ollama-1        | llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/microsoft/Phi-...
+ollama-1        | llama_model_loader: - kv   8:                               general.tags arr[str,3]       = ["nlp", "code", "text-generation"]
+ollama-1        | llama_model_loader: - kv   9:                          general.languages arr[str,1]       = ["en"]
+ollama-1        | llama_model_loader: - kv  10:                        phi3.context_length u32              = 131072
+ollama-1        | llama_model_loader: - kv  11:  phi3.rope.scaling.original_context_length u32              = 4096
+ollama-1        | llama_model_loader: - kv  12:                      phi3.embedding_length u32              = 3072
+ollama-1        | llama_model_loader: - kv  13:                   phi3.feed_forward_length u32              = 8192
+ollama-1        | llama_model_loader: - kv  14:                           phi3.block_count u32              = 32
+ollama-1        | llama_model_loader: - kv  15:                  phi3.attention.head_count u32              = 32
+ollama-1        | llama_model_loader: - kv  16:               phi3.attention.head_count_kv u32              = 32
+ollama-1        | llama_model_loader: - kv  17:      phi3.attention.layer_norm_rms_epsilon f32              = 0.000010
+ollama-1        | llama_model_loader: - kv  18:                  phi3.rope.dimension_count u32              = 96
+ollama-1        | llama_model_loader: - kv  19:                        phi3.rope.freq_base f32              = 10000.000000
+ollama-1        | llama_model_loader: - kv  20:                          general.file_type u32              = 2
+ollama-1        | llama_model_loader: - kv  21:              phi3.attention.sliding_window u32              = 262144
+ollama-1        | llama_model_loader: - kv  22:              phi3.rope.scaling.attn_factor f32              = 1.190238
+ollama-1        | llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = llama
+ollama-1        | llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = default
+ollama-1        | llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,32064]   = ["<unk>", "<s>", "</s>", "<0x00>", "<...
+ollama-1        | llama_model_loader: - kv  26:                      tokenizer.ggml.scores arr[f32,32064]   = [-1000.000000, -1000.000000, -1000.00...
+ollama-1        | llama_model_loader: - kv  27:                  tokenizer.ggml.token_type arr[i32,32064]   = [3, 3, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, ...
+ollama-1        | llama_model_loader: - kv  28:                tokenizer.ggml.bos_token_id u32              = 1
+ollama-1        | llama_model_loader: - kv  29:                tokenizer.ggml.eos_token_id u32              = 32000
+ollama-1        | llama_model_loader: - kv  30:            tokenizer.ggml.unknown_token_id u32              = 0
+ollama-1        | llama_model_loader: - kv  31:            tokenizer.ggml.padding_token_id u32              = 32000
+ollama-1        | llama_model_loader: - kv  32:               tokenizer.ggml.add_bos_token bool             = false
+ollama-1        | llama_model_loader: - kv  33:               tokenizer.ggml.add_eos_token bool             = false
+ollama-1        | llama_model_loader: - kv  34:                    tokenizer.chat_template str              = {% for message in messages %}{% if me...
+ollama-1        | llama_model_loader: - kv  35:               general.quantization_version u32              = 2
+ollama-1        | llama_model_loader: - type  f32:   67 tensors
+ollama-1        | llama_model_loader: - type q4_0:  129 tensors
+ollama-1        | llama_model_loader: - type q6_K:    1 tensors
+ollama-1        | print_info: file format = GGUF V3 (latest)
+ollama-1        | print_info: file type   = Q4_0
+ollama-1        | print_info: file size   = 2.03 GiB (4.55 BPW)
+ollama-1        | load: printing all EOG tokens:
+ollama-1        | load:   - 32000 ('<|endoftext|>')
+ollama-1        | load:   - 32007 ('<|end|>')
+ollama-1        | load: special tokens cache size = 14
+ollama-1        | load: token to piece cache size = 0.1685 MB
+ollama-1        | print_info: arch             = phi3
+ollama-1        | print_info: vocab_only       = 1
+ollama-1        | print_info: no_alloc         = 0
+ollama-1        | print_info: model type       = ?B
+ollama-1        | print_info: model params     = 3.82 B
+ollama-1        | print_info: general.name     = Phi 3 Mini 128k Instruct
+ollama-1        | print_info: vocab type       = SPM
+ollama-1        | print_info: n_vocab          = 32064
+ollama-1        | print_info: n_merges         = 0
+ollama-1        | print_info: BOS token        = 1 '<s>'
+ollama-1        | print_info: EOS token        = 32000 '<|endoftext|>'
+ollama-1        | print_info: EOT token        = 32007 '<|end|>'
+ollama-1        | print_info: UNK token        = 0 '<unk>'
+ollama-1        | print_info: PAD token        = 32000 '<|endoftext|>'
+ollama-1        | print_info: LF token         = 13 '<0x0A>'
+ollama-1        | print_info: EOG token        = 32000 '<|endoftext|>'
+ollama-1        | print_info: EOG token        = 32007 '<|end|>'
+ollama-1        | print_info: max token length = 48
+ollama-1        | llama_model_load: vocab only - skipping tensors
+ollama-1        | time=2026-09-02T02:01:48.673Z level=INFO source=server.go:444 msg="starting runner" cmd="/usr/bin/ollama runner --model /root/.ollama/models/blobs/sha256-633fc5be925f9a484b61d6f9b9a78021eeb462100bd557309f01ba84cac26adf --port 43047"
+ollama-1        | time=2026-09-02T02:01:48.673Z level=INFO source=sched.go:484 msg="system memory" total="62.5 GiB" free="62.4 GiB" free_swap="8.0 GiB"
+ollama-1        | time=2026-09-02T02:01:48.673Z level=INFO source=sched.go:491 msg="gpu memory" id=GPU-cab9ee49-2a14-c47c-fbfd-eb46cf1bce4b library=CUDA available="8.1 GiB" free="8.5 GiB" minimum="457.0 MiB" overhead="0 B"
+ollama-1        | time=2026-09-02T02:01:48.673Z level=INFO source=server.go:511 msg="loading model" "model layers"=33 requested=-1
+ollama-1        | time=2026-09-02T02:01:48.673Z level=INFO source=device.go:240 msg="model weights" device=CUDA0 size="2.0 GiB"
+ollama-1        | time=2026-09-02T02:01:48.673Z level=INFO source=device.go:251 msg="kv cache" device=CUDA0 size="1.5 GiB"
+ollama-1        | time=2026-09-02T02:01:48.673Z level=INFO source=device.go:262 msg="compute graph" device=CUDA0 size="256.0 MiB"
+ollama-1        | time=2026-09-02T02:01:48.673Z level=INFO source=device.go:272 msg="total memory" size="3.7 GiB"
+ollama-1        | time=2026-09-02T02:01:48.684Z level=INFO source=runner.go:965 msg="starting go runner"
+ollama-1        | load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-alderlake.so
+ollama-1        | ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+ollama-1        | ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ollama-1        | ggml_cuda_init: found 1 CUDA devices:
+ollama-1        |   Device 0: NVIDIA GeForce RTX 4070, compute capability 8.9, VMM: yes, ID: GPU-cab9ee49-2a14-c47c-fbfd-eb46cf1bce4b
+ollama-1        | load_backend: loaded CUDA backend from /usr/lib/ollama/cuda_v12/libggml-cuda.so
+ollama-1        | time=2026-09-02T02:01:48.720Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX_VNNI=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=500,520,600,610,700,750,800,860,890,900,1200 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(gcc)
+ollama-1        | time=2026-09-02T02:01:48.720Z level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:43047"
+ollama-1        | time=2026-09-02T02:01:48.726Z level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Auto KvSize:4096 KvCacheType: NumThreads:8 GPULayers:33[ID:GPU-cab9ee49-2a14-c47c-fbfd-eb46cf1bce4b Layers:33(0..32)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:true}"
+ollama-1        | time=2026-09-02T02:01:48.726Z level=INFO source=server.go:1364 msg="waiting for llama runner to start responding"
+ollama-1        | time=2026-09-02T02:01:48.726Z level=INFO source=server.go:1398 msg="waiting for server to become available" status="llm server loading model"
+ollama-1        | ggml_backend_cuda_device_get_memory device GPU-cab9ee49-2a14-c47c-fbfd-eb46cf1bce4b utilizing NVML memory reporting free: 9171566592 total: 12878610432
+ollama-1        | llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 4070) (0000:01:00.0) - 8746 MiB free
+ollama-1        | llama_model_loader: loaded meta data with 36 key-value pairs and 197 tensors from /root/.ollama/models/blobs/sha256-633fc5be925f9a484b61d6f9b9a78021eeb462100bd557309f01ba84cac26adf (version GGUF V3 (latest))
+ollama-1        | llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+ollama-1        | llama_model_loader: - kv   0:                       general.architecture str              = phi3
+ollama-1        | llama_model_loader: - kv   1:                               general.type str              = model
+ollama-1        | llama_model_loader: - kv   2:                               general.name str              = Phi 3 Mini 128k Instruct
+ollama-1        | llama_model_loader: - kv   3:                           general.finetune str              = 128k-instruct
+ollama-1        | llama_model_loader: - kv   4:                           general.basename str              = Phi-3
+ollama-1        | llama_model_loader: - kv   5:                         general.size_label str              = mini
+ollama-1        | llama_model_loader: - kv   6:                            general.license str              = mit
+ollama-1        | llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/microsoft/Phi-...
+ollama-1        | llama_model_loader: - kv   8:                               general.tags arr[str,3]       = ["nlp", "code", "text-generation"]
+ollama-1        | llama_model_loader: - kv   9:                          general.languages arr[str,1]       = ["en"]
+ollama-1        | llama_model_loader: - kv  10:                        phi3.context_length u32              = 131072
+ollama-1        | llama_model_loader: - kv  11:  phi3.rope.scaling.original_context_length u32              = 4096
+ollama-1        | llama_model_loader: - kv  12:                      phi3.embedding_length u32              = 3072
+ollama-1        | llama_model_loader: - kv  13:                   phi3.feed_forward_length u32              = 8192
+ollama-1        | llama_model_loader: - kv  14:                           phi3.block_count u32              = 32
+ollama-1        | llama_model_loader: - kv  15:                  phi3.attention.head_count u32              = 32
+ollama-1        | llama_model_loader: - kv  16:               phi3.attention.head_count_kv u32              = 32
+ollama-1        | llama_model_loader: - kv  17:      phi3.attention.layer_norm_rms_epsilon f32              = 0.000010
+ollama-1        | llama_model_loader: - kv  18:                  phi3.rope.dimension_count u32              = 96
+ollama-1        | llama_model_loader: - kv  19:                        phi3.rope.freq_base f32              = 10000.000000
+ollama-1        | llama_model_loader: - kv  20:                          general.file_type u32              = 2
+ollama-1        | llama_model_loader: - kv  21:              phi3.attention.sliding_window u32              = 262144
+ollama-1        | llama_model_loader: - kv  22:              phi3.rope.scaling.attn_factor f32              = 1.190238
+ollama-1        | llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = llama
+ollama-1        | llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = default
+ollama-1        | llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,32064]   = ["<unk>", "<s>", "</s>", "<0x00>", "<...
+ollama-1        | llama_model_loader: - kv  26:                      tokenizer.ggml.scores arr[f32,32064]   = [-1000.000000, -1000.000000, -1000.00...
+ollama-1        | llama_model_loader: - kv  27:                  tokenizer.ggml.token_type arr[i32,32064]   = [3, 3, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, ...
+ollama-1        | llama_model_loader: - kv  28:                tokenizer.ggml.bos_token_id u32              = 1
+ollama-1        | llama_model_loader: - kv  29:                tokenizer.ggml.eos_token_id u32              = 32000
+ollama-1        | llama_model_loader: - kv  30:            tokenizer.ggml.unknown_token_id u32              = 0
+ollama-1        | llama_model_loader: - kv  31:            tokenizer.ggml.padding_token_id u32              = 32000
+ollama-1        | llama_model_loader: - kv  32:               tokenizer.ggml.add_bos_token bool             = false
+ollama-1        | llama_model_loader: - kv  33:               tokenizer.ggml.add_eos_token bool             = false
+ollama-1        | llama_model_loader: - kv  34:                    tokenizer.chat_template str              = {% for message in messages %}{% if me...
+ollama-1        | llama_model_loader: - kv  35:               general.quantization_version u32              = 2
+ollama-1        | llama_model_loader: - type  f32:   67 tensors
+ollama-1        | llama_model_loader: - type q4_0:  129 tensors
+ollama-1        | llama_model_loader: - type q6_K:    1 tensors
+ollama-1        | print_info: file format = GGUF V3 (latest)
+ollama-1        | print_info: file type   = Q4_0
+ollama-1        | print_info: file size   = 2.03 GiB (4.55 BPW)
+ollama-1        | load_hparams: Phi SWA is currently disabled - results might be suboptimal for some models (see https://github.com/ggml-org/llama.cpp/pull/13676)
+ollama-1        | load: printing all EOG tokens:
+ollama-1        | load:   - 32000 ('<|endoftext|>')
+ollama-1        | load:   - 32007 ('<|end|>')
+ollama-1        | load: special tokens cache size = 14
+ollama-1        | load: token to piece cache size = 0.1685 MB
+ollama-1        | print_info: arch             = phi3
+ollama-1        | print_info: vocab_only       = 0
+ollama-1        | print_info: no_alloc         = 0
+ollama-1        | print_info: n_ctx_train      = 131072
+ollama-1        | print_info: n_embd           = 3072
+ollama-1        | print_info: n_embd_inp       = 3072
+ollama-1        | print_info: n_layer          = 32
+ollama-1        | print_info: n_head           = 32
+ollama-1        | print_info: n_head_kv        = 32
+ollama-1        | print_info: n_rot            = 96
+ollama-1        | print_info: n_swa            = 0
+ollama-1        | print_info: is_swa_any       = 0
+ollama-1        | print_info: n_embd_head_k    = 96
+ollama-1        | print_info: n_embd_head_v    = 96
+ollama-1        | print_info: n_gqa            = 1
+ollama-1        | print_info: n_embd_k_gqa     = 3072
+ollama-1        | print_info: n_embd_v_gqa     = 3072
+ollama-1        | print_info: f_norm_eps       = 0.0e+00
+ollama-1        | print_info: f_norm_rms_eps   = 1.0e-05
+ollama-1        | print_info: f_clamp_kqv      = 0.0e+00
+ollama-1        | print_info: f_max_alibi_bias = 0.0e+00
+ollama-1        | print_info: f_logit_scale    = 0.0e+00
+ollama-1        | print_info: f_attn_scale     = 0.0e+00
+ollama-1        | print_info: n_ff             = 8192
+ollama-1        | print_info: n_expert         = 0
+ollama-1        | print_info: n_expert_used    = 0
+ollama-1        | print_info: n_expert_groups  = 0
+ollama-1        | print_info: n_group_used     = 0
+ollama-1        | print_info: causal attn      = 1
+ollama-1        | print_info: pooling type     = 0
+ollama-1        | print_info: rope type        = 2
+ollama-1        | print_info: rope scaling     = linear
+ollama-1        | print_info: freq_base_train  = 10000.0
+ollama-1        | print_info: freq_scale_train = 1
+ollama-1        | print_info: n_ctx_orig_yarn  = 4096
+ollama-1        | print_info: rope_yarn_log_mul= 0.0000
+ollama-1        | print_info: rope_finetuned   = unknown
+ollama-1        | print_info: model type       = 3B
+ollama-1        | print_info: model params     = 3.82 B
+ollama-1        | print_info: general.name     = Phi 3 Mini 128k Instruct
+ollama-1        | print_info: vocab type       = SPM
+ollama-1        | print_info: n_vocab          = 32064
+ollama-1        | print_info: n_merges         = 0
+ollama-1        | print_info: BOS token        = 1 '<s>'
+ollama-1        | print_info: EOS token        = 32000 '<|endoftext|>'
+ollama-1        | print_info: EOT token        = 32007 '<|end|>'
+ollama-1        | print_info: UNK token        = 0 '<unk>'
+ollama-1        | print_info: PAD token        = 32000 '<|endoftext|>'
+ollama-1        | print_info: LF token         = 13 '<0x0A>'
+ollama-1        | print_info: EOG token        = 32000 '<|endoftext|>'
+ollama-1        | print_info: EOG token        = 32007 '<|end|>'
+ollama-1        | print_info: max token length = 48
+ollama-1        | load_tensors: loading model tensors, this can take a while... (mmap = true)
+ollama-1        | load_tensors: offloading 32 repeating layers to GPU
+ollama-1        | load_tensors: offloading output layer to GPU
+ollama-1        | load_tensors: offloaded 33/33 layers to GPU
+ollama-1        | load_tensors:   CPU_Mapped model buffer size =    52.84 MiB
+ollama-1        | load_tensors:        CUDA0 model buffer size =  2021.82 MiB
+ollama-1        | llama_context: constructing llama_context
+ollama-1        | llama_context: n_seq_max     = 1
+ollama-1        | llama_context: n_ctx         = 4096
+ollama-1        | llama_context: n_ctx_seq     = 4096
+ollama-1        | llama_context: n_batch       = 512
+ollama-1        | llama_context: n_ubatch      = 512
+ollama-1        | llama_context: causal_attn   = 1
+ollama-1        | llama_context: flash_attn    = auto
+ollama-1        | llama_context: kv_unified    = false
+ollama-1        | llama_context: freq_base     = 10000.0
+ollama-1        | llama_context: freq_scale    = 1
+ollama-1        | llama_context: n_ctx_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+ollama-1        | llama_context:  CUDA_Host  output buffer size =     0.13 MiB
+ollama-1        | llama_kv_cache:      CUDA0 KV buffer size =  1536.00 MiB
+ollama-1        | llama_kv_cache: size = 1536.00 MiB (  4096 cells,  32 layers,  1/1 seqs), K (f16):  768.00 MiB, V (f16):  768.00 MiB
+ollama-1        | llama_context: Flash Attention was auto, set to enabled
+ollama-1        | llama_context:      CUDA0 compute buffer size =    74.62 MiB
+ollama-1        | llama_context:  CUDA_Host compute buffer size =    14.01 MiB
+ollama-1        | llama_context: graph nodes  = 935
+ollama-1        | llama_context: graph splits = 2
+ollama-1        | time=2026-09-02T02:01:49.228Z level=INFO source=server.go:1402 msg="llama runner started in 0.56 seconds"
+ollama-1        | time=2026-09-02T02:01:49.228Z level=INFO source=sched.go:561 msg="loaded runners" count=1
+ollama-1        | time=2026-09-02T02:01:49.228Z level=INFO source=server.go:1364 msg="waiting for llama runner to start responding"
+ollama-1        | time=2026-09-02T02:01:49.229Z level=INFO source=server.go:1402 msg="llama runner started in 0.56 seconds"
+ollama-1        | [GIN] 2026/09/02 - 02:01:51 | 200 |  3.409330523s |      172.18.0.4 | POST     "/v1/chat/completions"
+app-1           | 2026-09-02 02:01:51,978 [INFO] httpx2: HTTP Request: POST http://ollama:11434/v1/chat/completions "HTTP/1.1 200 OK"
+app-1           | 2026-09-02 02:01:52,000 [INFO] app.services.insights_service: AI insights generated successfully in 3968 ms
+ollama-1        | [GIN] 2026/09/02 - 02:01:57 | 200 |      28.942µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:01:57 | 200 |      411.05µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/09/02 - 02:02:07 | 200 |      15.208µs |       127.0.0.1 | HEAD     "/"
+ollama-1        | [GIN] 2026/09/02 - 02:02:07 | 200 |     158.373µs |       127.0.0.1 | GET      "/api/tags"
+ollama-1        | [GIN] 2026/09/02 - 02:02:17 | 200 |      14.778µs |       127.0.0.1 | HEAD     "/"
