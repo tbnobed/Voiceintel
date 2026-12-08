@@ -6,9 +6,16 @@
 {% endblock %}
 
 {% block content %}
-<div class="page-header">
-  <h1 class="page-title">Dashboard</h1>
-  <p class="page-sub">Voicemail intelligence overview</p>
+<div class="page-header page-header-row">
+  <div>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-sub">Voicemail intelligence overview</p>
+  </div>
+  <div class="filter-pills" role="group" aria-label="Time range">
+    {% for r_key, r_label, _r_desc, _r_delta in time_range_options %}
+      <a href="/?range={{ r_key }}" class="filter-pill {{ 'active' if time_range == r_key else '' }}">{{ r_label }}</a>
+    {% endfor %}
+  </div>
 </div>
 
 <!-- Stat strip -->
@@ -16,7 +23,7 @@
   <div class="stat-cell">
     <div class="stat-label">Total Voicemails</div>
     <div class="stat-value">{{ total }}</div>
-    <div class="stat-desc">All time</div>
+    <div class="stat-desc">{{ range_desc }}</div>
   </div>
   <div class="stat-cell">
     <div class="stat-label">Today</div>
@@ -31,7 +38,7 @@
   <div class="stat-cell">
     <div class="stat-label">Categories</div>
     <div class="stat-value">{{ category_dist | length }}</div>
-    <div class="stat-desc">Active</div>
+    <div class="stat-desc">Active · {{ range_desc }}</div>
   </div>
 </div>
 
@@ -41,7 +48,7 @@
   <!-- Trend chart -->
   <div class="card" style="display:flex; flex-direction:column;">
     <div class="card-head">
-      <span class="card-head-title">Daily Volume — 7 Days</span>
+      <span class="card-head-title">Daily Volume — {{ range_label }}</span>
     </div>
     <div class="card-body" style="flex:1; min-height:220px; position:relative; padding:16px 20px 12px;">
       {% if daily_trend %}

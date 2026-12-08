@@ -16,19 +16,24 @@
   </p>
 </div>
 
-<!-- ── Source toggle ──────────────────────────────────────────────────────── -->
-<div style="display:flex; gap:6px; margin-bottom:20px;">
-  {% for label, val in [('All', 'all'), ('Voicemails', 'email'), ('Recordings', 'sftp')] %}
-    <a href="/analytics?source={{ val }}"
-       style="padding:5px 14px; border-radius:20px; font-size:12px; font-weight:500; text-decoration:none; border:1px solid;
-              {% if source == val %}
-                background:rgba(247,206,91,0.15); border-color:rgba(247,206,91,0.5); color:var(--accent);
-              {% else %}
-                background:transparent; border-color:var(--border-m); color:var(--muted);
-              {% endif %}">
-      {{ label }}
-    </a>
-  {% endfor %}
+<!-- ── Source & Time Range filters ────────────────────────────────────────── -->
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+  <div class="filter-pills" role="group" aria-label="Source">
+    {% for label, val in [('All', 'all'), ('Voicemails', 'email'), ('Recordings', 'sftp')] %}
+      <a href="/analytics?source={{ val }}&range={{ time_range }}"
+         class="filter-pill {{ 'active' if source == val else '' }}">
+        {{ label }}
+      </a>
+    {% endfor %}
+  </div>
+  <div class="filter-pills" role="group" aria-label="Time range">
+    {% for r_key, r_label, _r_desc, _r_delta in time_range_options %}
+      <a href="/analytics?source={{ source }}&range={{ r_key }}"
+         class="filter-pill {{ 'active' if time_range == r_key else '' }}">
+        {{ r_label }}
+      </a>
+    {% endfor %}
+  </div>
 </div>
 
 <!-- ── AI Insights card (auto-generated hourly by background scheduler) ────
@@ -76,7 +81,7 @@
   <div class="stat-cell">
     <div class="stat-label">Total</div>
     <div class="stat-value">{{ total }}</div>
-    <div class="stat-desc">All time</div>
+    <div class="stat-desc">{{ range_desc }}</div>
   </div>
   <div class="stat-cell">
     <div class="stat-label">Last 30 days</div>
@@ -100,19 +105,19 @@
   </div>
 </div>
 
-<!-- ── Row 1: 30-day trend + Sentiment ───────────────────────────────────── -->
+<!-- ── Row 1: Daily trend + Sentiment ────────────────────────────────────── -->
 <div class="grid-2-1" style="margin-bottom:16px; align-items:start;">
 
   <div class="card">
     <div class="card-head">
-      <span class="card-head-title">Daily Volume — 30 Days</span>
+      <span class="card-head-title">Daily Volume — {{ range_label }}</span>
     </div>
     <div class="card-body" style="height:220px; position:relative; padding:16px 20px 12px;">
       {% if daily_trend %}
         <canvas id="trendChart" style="position:absolute; inset:16px 20px 12px 20px;"></canvas>
       {% else %}
         <div class="empty" style="padding:40px;">
-          <p class="empty-sub">No voicemails in the last 30 days</p>
+          <p class="empty-sub">No activity in {{ range_desc | lower }}</p>
         </div>
       {% endif %}
     </div>

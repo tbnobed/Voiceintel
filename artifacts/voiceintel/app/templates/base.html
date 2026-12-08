@@ -333,6 +333,13 @@
 
     /* Page header */
     .page-header { margin-bottom: 32px; }
+    .page-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
     .page-title {
       font-family: 'DM Serif Display', Georgia, serif;
       font-size: 28px;
@@ -342,6 +349,35 @@
       margin-bottom: 4px;
     }
     .page-sub { font-size: 13px; color: var(--muted); }
+
+    /* Filter pills (time range & source toggles) */
+    .filter-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border-m);
+      background: transparent;
+      color: var(--muted);
+      transition: border-color .15s, color .15s, background .15s;
+      white-space: nowrap;
+    }
+    .filter-pill:hover {
+      border-color: var(--gold);
+      color: var(--text);
+    }
+    .filter-pill.active {
+      background: var(--nav-active-bg);
+      border-color: var(--gold);
+      color: var(--accent);
+    }
 
     /* Cards */
     .card {

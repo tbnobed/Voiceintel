@@ -59,6 +59,35 @@ def _source_filter(query, source: str):
 main_bp = Blueprint("main", __name__)
 
 
+# Time range options shared by Dashboard and Analytics.
+# Tuple format: (query_key, short_label, description, timedelta_or_None)
+TIME_RANGE_OPTIONS = [
+    ("24h", "24 Hours", "Last 24 hours", timedelta(hours=24)),
+    ("7d",  "7 Days",   "Last 7 days",   timedelta(days=7)),
+    ("30d", "30 Days",  "Last 30 days",  timedelta(days=30)),
+    ("90d", "90 Days",  "Last 90 days",  timedelta(days=90)),
+    ("all", "All Time", "All time",      None),
+]
+_TIME_RANGE_BY_KEY = {opt[0]: opt for opt in TIME_RANGE_OPTIONS}
+
+
+def _parse_time_range(raw: str | None, default: str = "7d"):
+    """Resolve a ?range= query value to (key, label, desc, cutoff_utc)."""
+    key = (raw or default).strip().lower()
+    if key not in _TIME_RANGE_BY_KEY:
+        key = default
+    _, label, desc, delta = _TIME_RANGE_BY_KEY[key]
+    cutoff_utc = (datetime.utcnow() - delta) if delta is not None else None
+    return key, label, desc, cutoff_utc
+
+
+def _apply_time_range(query, cutoff_utc):
+    """Filter a Voicemail-joined query to rows received on/after cutoff_utc."""
+    if cutoff_utc is not None:
+        return query.filter(Voicemail.received_at >= cutoff_utc)
+    return query
+
+
 @main_bp.route("/")
 @login_required
 def dashboard():
@@ -77,41 +106,50 @@ def dashboard():
         tz_name = "UTC"
         local_now = datetime.utcnow()
     today = local_now.date()
-    week_ago = datetime.utcnow() - timedelta(days=7)
+
+    time_range, range_label, range_desc, cutoff_utc = _parse_time_range(
+        request.args.get("range"), default="7d"
+    )
 
     # SQL expression that converts the stored UTC timestamp into the
     # configured display timezone; used for date-bucketing "today" and the
-    # 7-day trend so both agree.
+    # daily volume chart so both agree.
     received_local = func.timezone(tz_name, func.timezone("UTC", Voicemail.received_at))
 
     # Scope all dashboard queries to the voicemails this user is allowed to
     # see — agents/viewers only see their teams (+ unrouted), supervisors and
     # admins see everything.
-    base = scope_voicemails(Voicemail.query, current_user)
+    def _scoped(query, apply_time=True):
+        q = scope_voicemails(query, current_user)
+        return _apply_time_range(q, cutoff_utc) if apply_time else q
 
-    total = base.count()
-    today_count = scope_voicemails(
+    total = _scoped(Voicemail.query).count()
+    today_count = _scoped(
         Voicemail.query.filter(func.date(received_local) == today),
-        current_user,
+        apply_time=False,
     ).count()
-    urgent_count = scope_voicemails(
-        Voicemail.query.filter_by(is_urgent=True), current_user,
+    urgent_count = _scoped(
+        Voicemail.query.filter_by(is_urgent=True),
     ).count()
 
     cat_dist_q = (
         db.session.query(Category.name, func.count(Voicemail.id))
-        .join(Voicemail, Voicemail.category_id == Category.id, isouter=True)
+        .join(Voicemail, Voicemail.category_id == Category.id)
     )
-    cat_dist_q = scope_voicemails(cat_dist_q, current_user)
-    category_dist = cat_dist_q.group_by(Category.name).all()
+    category_dist = (
+        _scoped(cat_dist_q)
+        .group_by(Category.name)
+        .order_by(func.count(Voicemail.id).desc())
+        .all()
+    )
 
     # `received_local` (defined above) buckets by display timezone so a
     # 9pm Central call lands on the right day, not the next UTC day.
     trend_q = db.session.query(
         func.date(received_local).label("day"),
         func.count(Voicemail.id).label("count"),
-    ).filter(Voicemail.received_at >= week_ago)
-    trend_q = scope_voicemails(trend_q, current_user)
+    ).filter(Voicemail.received_at.isnot(None))
+    trend_q = _scoped(trend_q)
     daily_trend = [
         {"day": str(d), "count": c}
         for d, c in trend_q.group_by(func.date(received_local))
@@ -119,24 +157,26 @@ def dashboard():
     ]
 
     # Keywords from insights — scope by joining to voicemails so soft-deleted
-    # rows (and team scoping) are honoured uniformly for every role.
+    # rows, team scoping, and the selected time range are honoured uniformly.
     ins_q = (
         db.session.query(Insight)
         .join(Voicemail, Voicemail.id == Insight.voicemail_id)
         .filter(Insight.keywords.isnot(None))
+        .order_by(desc(Voicemail.received_at))
     )
-    ins_q = scope_voicemails(ins_q, current_user)
-    insights_with_kw = ins_q.limit(100).all()
+    insights_with_kw = _scoped(ins_q).limit(500).all()
     all_keywords = []
     for ins in insights_with_kw:
         if ins.keywords:
             all_keywords.extend(_filter_keywords(ins.keywords))
     top_keywords = [kw for kw, _ in Counter(all_keywords).most_common(15)]
 
-    recent = scope_voicemails(
-        Voicemail.query.order_by(desc(Voicemail.created_at)),
-        current_user,
-    ).limit(5).all()
+    recent = (
+        _scoped(Voicemail.query)
+        .order_by(desc(Voicemail.received_at), desc(Voicemail.created_at))
+        .limit(5)
+        .all()
+    )
 
     # Sentiment distribution — joined to Voicemail so we can apply scoping.
     sent_q = (
@@ -144,13 +184,16 @@ def dashboard():
         .join(Voicemail, Voicemail.id == Insight.voicemail_id)
         .filter(Insight.sentiment.isnot(None))
     )
-    sent_q = scope_voicemails(sent_q, current_user)
     sentiment_dist = {
-        (s or "neutral"): c for s, c in sent_q.group_by(Insight.sentiment).all()
+        (s or "neutral"): c for s, c in _scoped(sent_q).group_by(Insight.sentiment).all()
     }
 
     return render_template(
         "dashboard.html",
+        time_range=time_range,
+        range_label=range_label,
+        range_desc=range_desc,
+        time_range_options=TIME_RANGE_OPTIONS,
         total=total,
         today_count=today_count,
         urgent_count=urgent_count,
@@ -666,6 +709,11 @@ def analytics():
     if source not in ("all", "email", "sftp"):
         source = "all"
 
+    # Time range filter: defaults to 7 days ("7d")
+    time_range, range_label, range_desc, cutoff_utc = _parse_time_range(
+        request.args.get("range"), default="7d"
+    )
+
     # Bucket analytics by the user-facing display timezone, not UTC. Voicemails
     # are stored as naive UTC, so we re-label as UTC and convert to DISPLAY_TZ
     # before extracting day/hour. Without this, a 9pm Central call shows up
@@ -673,17 +721,18 @@ def analytics():
     tz_name = os.environ.get("DISPLAY_TZ", "America/Chicago")
     received_local = func.timezone(tz_name, func.timezone("UTC", Voicemail.received_at))
 
-    def _sf(q):
-        """Shorthand: apply team scope + source filter to a query."""
-        return _source_filter(scope_voicemails(q, current_user), source)
+    def _sf(q, apply_time=True):
+        """Shorthand: apply team scope + source filter + optional time range."""
+        scoped = _source_filter(scope_voicemails(q, current_user), source)
+        return _apply_time_range(scoped, cutoff_utc) if apply_time else scoped
 
     # Every aggregation below is scoped to the voicemails this user is allowed
     # to see — admins see everything, supervisors see only their teams (+
     # unrouted). For Insight-based aggregations we join through Voicemail so
     # scope_voicemails can apply its team filter.
     total        = _sf(Voicemail.query).count()
-    week_count   = _sf(Voicemail.query.filter(Voicemail.received_at >= week_ago)).count()
-    month_count  = _sf(Voicemail.query.filter(Voicemail.received_at >= month_ago)).count()
+    week_count   = _sf(Voicemail.query.filter(Voicemail.received_at >= week_ago), apply_time=False).count()
+    month_count  = _sf(Voicemail.query.filter(Voicemail.received_at >= month_ago), apply_time=False).count()
     urgent_count = _sf(Voicemail.query.filter_by(is_urgent=True)).count()
 
     # Average duration (seconds)
@@ -692,11 +741,11 @@ def analytics():
     )
     avg_duration = round(_sf(avg_dur_q).scalar() or 0)
 
-    # 30-day daily trend (bucketed in DISPLAY_TZ)
+    # Daily trend for the selected time range (bucketed in DISPLAY_TZ)
     daily_q = db.session.query(
         func.date(received_local).label("day"),
         func.count(Voicemail.id).label("cnt"),
-    ).filter(Voicemail.received_at >= month_ago)
+    ).filter(Voicemail.received_at.isnot(None))
     daily_rows = _sf(daily_q).group_by(func.date(received_local)).order_by("day").all()
     daily_trend = [{"day": str(r.day), "count": r.cnt} for r in daily_rows]
 
@@ -795,8 +844,8 @@ def analytics():
                 nm = vm.display_caller_name
                 if nm:
                     g["name"] = nm
-        # Only surface callers who have left at least this many voicemails.
-        FREQUENT_CALLER_MIN_COUNT = 5
+        # Only surface callers who have left multiple voicemails in this window.
+        FREQUENT_CALLER_MIN_COUNT = 2 if time_range in ("24h", "7d") else 5
         frequent_callers = [
             {
                 "phone": g["phone"],
@@ -820,7 +869,7 @@ def analytics():
             db.session.query(Voicemail.agent, func.count(Voicemail.id).label("cnt"))
             .filter(_is_sftp_recording(), Voicemail.agent.isnot(None))
         )
-        al_q = scope_voicemails(al_q, current_user)
+        al_q = _apply_time_range(scope_voicemails(al_q, current_user), cutoff_utc)
         al_rows = (
             al_q.group_by(Voicemail.agent)
                 .order_by(func.count(Voicemail.id).desc())
@@ -842,6 +891,10 @@ def analytics():
     return render_template(
         "analytics.html",
         source=source,
+        time_range=time_range,
+        range_label=range_label,
+        range_desc=range_desc,
+        time_range_options=TIME_RANGE_OPTIONS,
         total=total,
         week_count=week_count,
         month_count=month_count,
