@@ -455,6 +455,7 @@
     .data-table tbody tr:last-child td { border-bottom: none; }
     .data-table tbody tr:hover td { background: var(--card-hi); }
     .data-table tbody tr.urg td { background: rgba(224,92,58,0.04); }
+    .data-table tbody tr[data-href] { cursor: pointer; }
 
     /* Badges / Pills */
     .pill {
@@ -796,6 +797,26 @@
   window.addEventListener('storage', function (ev) {
     if (ev.key === KEY && (ev.newValue === 'light' || ev.newValue === 'dark')) {
       applyTheme(ev.newValue, false);
+    }
+  });
+
+  // Make table rows with data-href clickable anywhere on the row without
+  // interfering with interactive controls (checkboxes, links, buttons) or
+  // text selection.
+  document.addEventListener('click', function (ev) {
+    var row = ev.target && ev.target.closest ? ev.target.closest('tr[data-href]') : null;
+    if (!row) return;
+    if (ev.target.closest('a, button, input, select, textarea, label, form')) return;
+    var td = ev.target.closest('td');
+    if (td && td.querySelector('input[type="checkbox"]')) return;
+    var sel = window.getSelection ? window.getSelection().toString() : '';
+    if (sel) return;
+    var href = row.getAttribute('data-href');
+    if (!href) return;
+    if (ev.metaKey || ev.ctrlKey) {
+      window.open(href, '_blank', 'noopener');
+    } else {
+      window.location.href = href;
     }
   });
 })();

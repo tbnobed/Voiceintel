@@ -118,7 +118,7 @@
     <tbody>
       {% for vm in recordings %}
         {% set ci = vm.caller_info %}
-        <tr>
+        <tr data-href="/voicemails/{{ vm.id }}{% if q %}?q={{ q }}{% endif %}">
           <!-- Date/Time -->
           <td style="white-space:nowrap;">
             {% if vm.received_at %}

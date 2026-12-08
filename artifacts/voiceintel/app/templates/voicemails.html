@@ -166,7 +166,7 @@
     <tbody>
       {% for vm in voicemails %}
         {% set ci = vm.caller_info %}
-        <tr class="{{ 'urg' if vm.is_urgent }}">
+        <tr class="{{ 'urg' if vm.is_urgent }}" data-href="/voicemails/{{ vm.id }}{% if q %}?q={{ q }}{% endif %}">
           {% if can_bulk %}
           <td style="padding-left:14px; width:28px;">
             <input type="checkbox" name="vm_ids" value="{{ vm.id }}" form="bulk-team-form"
