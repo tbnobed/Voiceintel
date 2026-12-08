@@ -77,7 +77,7 @@
             <form method="POST" action="{{ url_for('main.voicemail_purge', vm_id=vm.id) }}" style="display:inline;"
                   onsubmit="return confirm('Permanently delete this voicemail? Audio files and database record will be gone forever — this cannot be undone.');">
               <button type="submit" class="btn"
-                      style="padding:4px 10px; font-size:12px; background:#3A1414; border:1px solid #6B1F1F; color:#F0B4B4;"
+                      style="padding:4px 10px; font-size:12px; background:var(--danger-bg); border:1px solid var(--danger-border); color:var(--danger-text);"
                       title="Permanently remove this voicemail (audio + database)">
                 Delete forever
               </button>

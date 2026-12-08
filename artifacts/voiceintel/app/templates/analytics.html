@@ -383,51 +383,74 @@ const _drillBase = ANALYTICS_SOURCE === 'sftp' ? '/recordings'
                  : ANALYTICS_SOURCE === 'email' ? '/voicemails'
                  : null; // combined — drill-down disabled
 
-Chart.defaults.color          = 'rgba(175,155,70,0.5)';
+function getChartTheme() {
+  const light = document.documentElement.dataset.theme === 'light';
+  return {
+    text:       light ? '#544A34'                : 'rgba(175,155,70,0.5)',
+    border:     light ? 'rgba(120,96,36,0.12)'   : 'rgba(175,155,70,0.08)',
+    grid:       light ? 'rgba(120,96,36,0.10)'   : 'rgba(175,155,70,0.06)',
+    gold:       light ? 'rgba(154,111,8,'        : 'rgba(247,206,91,',
+    warm:       light ? 'rgba(194,106,22,'       : 'rgba(247,176,91,',
+    urgent:     light ? 'rgba(200,62,33,'        : 'rgba(224,92,58,',
+    urgentTick: light ? 'rgba(200,62,33,0.9)'    : 'rgba(224,92,58,0.7)',
+    neutral:    light ? 'rgba(120,109,86,0.38)'  : 'rgba(175,155,70,0.35)',
+    tooltip: {
+      backgroundColor: light ? '#FFFFFF'               : '#1a1400',
+      borderColor:     light ? 'rgba(120,96,36,0.22)'  : 'rgba(175,155,70,0.25)',
+      borderWidth: 1,
+      titleColor:      light ? '#786D56'               : 'rgba(175,155,70,0.6)',
+      bodyColor:       light ? '#1F1B12'               : '#DFD6A7',
+      padding: 10,
+    },
+  };
+}
+
+let ct = getChartTheme();
+Chart.defaults.color          = ct.text;
 Chart.defaults.font.family    = "'Inter', system-ui, sans-serif";
 Chart.defaults.font.size      = 11;
-Chart.defaults.borderColor    = 'rgba(175,155,70,0.08)';
+Chart.defaults.borderColor    = ct.border;
 
-const GOLD   = 'rgba(247,206,91,';
-const WARM   = 'rgba(247,176,91,';
-const URGENT = 'rgba(224,92,58,';
-
-const tooltipDefaults = {
-  backgroundColor: '#1a1400',
-  borderColor: 'rgba(175,155,70,0.25)',
-  borderWidth: 1,
-  titleColor: 'rgba(175,155,70,0.6)',
-  bodyColor: '#DFD6A7',
-  padding: 10,
-};
+const analyticsChartUpdaters = [];
 
 /* ── 30-day trend ──────────────────────────────────────────────────────── */
 const trend = {{ daily_trend | tojson }};
 if (trend.length && document.getElementById('trendChart')) {
-  new Chart(document.getElementById('trendChart').getContext('2d'), {
+  const trendChart = new Chart(document.getElementById('trendChart').getContext('2d'), {
     type: 'line',
     data: {
       labels: trend.map(d => d.day.slice(5)),   // MM-DD
       datasets: [{
         data: trend.map(d => d.count),
         fill: true,
-        backgroundColor: GOLD + '0.08)',
-        borderColor: GOLD + '0.7)',
+        backgroundColor: ct.gold + '0.10)',
+        borderColor: ct.gold + '0.75)',
         borderWidth: 2,
         pointRadius: 3,
-        pointBackgroundColor: GOLD + '0.9)',
+        pointBackgroundColor: ct.gold + '0.9)',
         tension: 0.35,
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: tooltipDefaults },
+      plugins: { legend: { display: false }, tooltip: { ...ct.tooltip } },
       scales: {
-        y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } }, grid: { color: 'rgba(175,155,70,0.06)' }, border: { display: false } },
-        x: { ticks: { maxRotation: 0, font: { size: 9 } }, grid: { display: false }, border: { display: false } },
+        y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 }, color: ct.text }, grid: { color: ct.grid }, border: { display: false } },
+        x: { ticks: { maxRotation: 0, font: { size: 9 }, color: ct.text }, grid: { display: false }, border: { display: false } },
       },
     },
+  });
+  analyticsChartUpdaters.push(() => {
+    const ds = trendChart.data.datasets[0];
+    ds.backgroundColor = ct.gold + '0.10)';
+    ds.borderColor = ct.gold + '0.75)';
+    ds.pointBackgroundColor = ct.gold + '0.9)';
+    Object.assign(trendChart.options.plugins.tooltip, ct.tooltip);
+    trendChart.options.scales.y.ticks.color = ct.text;
+    trendChart.options.scales.y.grid.color = ct.grid;
+    trendChart.options.scales.x.ticks.color = ct.text;
+    trendChart.update();
   });
 }
 
@@ -437,10 +460,10 @@ if (Object.keys(sentData).length && document.getElementById('sentimentChart')) {
   const sentCanvas = document.getElementById('sentimentChart');
   const labels = Object.keys(sentData);
   const values = Object.values(sentData);
-  const colors = labels.map(l =>
-    l === 'positive' ? GOLD + '0.75)' :
-    l === 'negative' ? URGENT + '0.75)' :
-                       'rgba(175,155,70,0.35)'
+  const sentimentColors = (theme) => labels.map(l =>
+    l === 'positive' ? theme.gold + '0.78)' :
+    l === 'negative' ? theme.urgent + '0.78)' :
+                       theme.neutral
   );
   // Drill-down: clicking a slice navigates to the filtered voicemails list.
   // The sentiment filter is whitelisted server-side so unknown labels are
@@ -449,12 +472,12 @@ if (Object.keys(sentData).length && document.getElementById('sentimentChart')) {
   sentCanvas.title = 'Click a slice to see the messages';
   const sentChart = new Chart(sentCanvas.getContext('2d'), {
     type: 'doughnut',
-    data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 0, hoverOffset: 6 }] },
+    data: { labels, datasets: [{ data: values, backgroundColor: sentimentColors(ct), borderWidth: 0, hoverOffset: 6 }] },
     options: {
       cutout: '65%',
       plugins: {
-        legend: { position: 'bottom', labels: { padding: 14, boxWidth: 10, font: { size: 11 } } },
-        tooltip: { ...tooltipDefaults, callbacks: { afterLabel: () => 'Click to view messages' } },
+        legend: { position: 'bottom', labels: { padding: 14, boxWidth: 10, font: { size: 11 }, color: ct.text } },
+        tooltip: { ...ct.tooltip, callbacks: { afterLabel: () => 'Click to view messages' } },
       },
       onClick: (_evt, elements) => {
         if (!elements.length) return;
@@ -463,18 +486,25 @@ if (Object.keys(sentData).length && document.getElementById('sentimentChart')) {
       },
     },
   });
+  analyticsChartUpdaters.push(() => {
+    sentChart.data.datasets[0].backgroundColor = sentimentColors(ct);
+    sentChart.options.plugins.legend.labels.color = ct.text;
+    Object.assign(sentChart.options.plugins.tooltip, ct.tooltip);
+    sentChart.update();
+  });
 }
 
 /* ── Hourly bar ────────────────────────────────────────────────────────── */
 const hourly = {{ hourly_dist | tojson }};
 if (document.getElementById('hourChart')) {
-  new Chart(document.getElementById('hourChart').getContext('2d'), {
+  const hourlyColors = (theme) => hourly.map(h => (h.hour >= 8 && h.hour <= 17) ? theme.gold + '0.58)' : theme.gold + '0.24)');
+  const hourChart = new Chart(document.getElementById('hourChart').getContext('2d'), {
     type: 'bar',
     data: {
       labels: hourly.map(h => h.hour === 0 ? '12a' : h.hour < 12 ? h.hour + 'a' : h.hour === 12 ? '12p' : (h.hour - 12) + 'p'),
       datasets: [{
         data: hourly.map(h => h.count),
-        backgroundColor: hourly.map(h => (h.hour >= 8 && h.hour <= 17) ? GOLD + '0.55)' : GOLD + '0.22)'),
+        backgroundColor: hourlyColors(ct),
         borderColor: 'transparent',
         borderRadius: 2,
       }],
@@ -482,12 +512,20 @@ if (document.getElementById('hourChart')) {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { ...tooltipDefaults, callbacks: { title: (items) => items[0].label + ':00' } } },
+      plugins: { legend: { display: false }, tooltip: { ...ct.tooltip, callbacks: { title: (items) => items[0].label + ':00' } } },
       scales: {
-        y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } }, grid: { color: 'rgba(175,155,70,0.06)' }, border: { display: false } },
-        x: { ticks: { font: { size: 9 } }, grid: { display: false }, border: { display: false } },
+        y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 }, color: ct.text }, grid: { color: ct.grid }, border: { display: false } },
+        x: { ticks: { font: { size: 9 }, color: ct.text }, grid: { display: false }, border: { display: false } },
       },
     },
+  });
+  analyticsChartUpdaters.push(() => {
+    hourChart.data.datasets[0].backgroundColor = hourlyColors(ct);
+    Object.assign(hourChart.options.plugins.tooltip, ct.tooltip);
+    hourChart.options.scales.y.ticks.color = ct.text;
+    hourChart.options.scales.y.grid.color = ct.grid;
+    hourChart.options.scales.x.ticks.color = ct.text;
+    hourChart.update();
   });
 }
 
@@ -495,21 +533,32 @@ if (document.getElementById('hourChart')) {
 const kwData = {{ top_keywords | tojson }};
 if (kwData.length && document.getElementById('kwChart')) {
   const top10 = kwData.slice(0, 10);
-  new Chart(document.getElementById('kwChart').getContext('2d'), {
+  const kwChart = new Chart(document.getElementById('kwChart').getContext('2d'), {
     type: 'bar',
     data: {
       labels: top10.map(k => k.word),
-      datasets: [{ data: top10.map(k => k.count), backgroundColor: GOLD + '0.45)', borderColor: GOLD + '0.8)', borderWidth: 1, borderRadius: 3, hoverBackgroundColor: GOLD + '0.65)' }],
+      datasets: [{ data: top10.map(k => k.count), backgroundColor: ct.gold + '0.45)', borderColor: ct.gold + '0.8)', borderWidth: 1, borderRadius: 3, hoverBackgroundColor: ct.gold + '0.65)' }],
     },
     options: {
       indexAxis: 'y',
       responsive: true,
-      plugins: { legend: { display: false }, tooltip: tooltipDefaults },
+      plugins: { legend: { display: false }, tooltip: { ...ct.tooltip } },
       scales: {
-        x: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } }, grid: { color: 'rgba(175,155,70,0.06)' }, border: { display: false } },
-        y: { ticks: { font: { size: 11 } }, grid: { display: false }, border: { display: false } },
+        x: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 }, color: ct.text }, grid: { color: ct.grid }, border: { display: false } },
+        y: { ticks: { font: { size: 11 }, color: ct.text }, grid: { display: false }, border: { display: false } },
       },
     },
+  });
+  analyticsChartUpdaters.push(() => {
+    const ds = kwChart.data.datasets[0];
+    ds.backgroundColor = ct.gold + '0.45)';
+    ds.borderColor = ct.gold + '0.8)';
+    ds.hoverBackgroundColor = ct.gold + '0.65)';
+    Object.assign(kwChart.options.plugins.tooltip, ct.tooltip);
+    kwChart.options.scales.x.ticks.color = ct.text;
+    kwChart.options.scales.x.grid.color = ct.grid;
+    kwChart.options.scales.y.ticks.color = ct.text;
+    kwChart.update();
   });
 }
 
@@ -517,11 +566,11 @@ if (kwData.length && document.getElementById('kwChart')) {
 const urgData = {{ top_urgency_kw | tojson }};
 if (urgData.length && document.getElementById('urgKwChart')) {
   const urgCanvas = document.getElementById('urgKwChart');
-  new Chart(urgCanvas.getContext('2d'), {
+  const urgChart = new Chart(urgCanvas.getContext('2d'), {
     type: 'bar',
     data: {
       labels: urgData.map(k => k.word),
-      datasets: [{ data: urgData.map(k => k.count), backgroundColor: URGENT + '0.45)', borderColor: URGENT + '0.8)', borderWidth: 1, borderRadius: 3, hoverBackgroundColor: URGENT + '0.7)' }],
+      datasets: [{ data: urgData.map(k => k.count), backgroundColor: ct.urgent + '0.45)', borderColor: ct.urgent + '0.8)', borderWidth: 1, borderRadius: 3, hoverBackgroundColor: ct.urgent + '0.7)' }],
     },
     options: {
       indexAxis: 'y',
@@ -535,15 +584,33 @@ if (urgData.length && document.getElementById('urgKwChart')) {
       },
       plugins: {
         legend: { display: false },
-        tooltip: { ...tooltipDefaults, callbacks: { afterLabel: () => 'Click to view messages' } },
+        tooltip: { ...ct.tooltip, callbacks: { afterLabel: () => 'Click to view messages' } },
       },
       scales: {
-        x: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } }, grid: { color: 'rgba(175,155,70,0.06)' }, border: { display: false } },
-        y: { ticks: { font: { size: 11 }, color: 'rgba(224,92,58,0.7)' }, grid: { display: false }, border: { display: false } },
+        x: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 }, color: ct.text }, grid: { color: ct.grid }, border: { display: false } },
+        y: { ticks: { font: { size: 11 }, color: ct.urgentTick }, grid: { display: false }, border: { display: false } },
       },
     },
   });
+  analyticsChartUpdaters.push(() => {
+    const ds = urgChart.data.datasets[0];
+    ds.backgroundColor = ct.urgent + '0.45)';
+    ds.borderColor = ct.urgent + '0.8)';
+    ds.hoverBackgroundColor = ct.urgent + '0.7)';
+    Object.assign(urgChart.options.plugins.tooltip, ct.tooltip);
+    urgChart.options.scales.x.ticks.color = ct.text;
+    urgChart.options.scales.x.grid.color = ct.grid;
+    urgChart.options.scales.y.ticks.color = ct.urgentTick;
+    urgChart.update();
+  });
 }
+
+window.addEventListener('voiceintel-theme-change', () => {
+  ct = getChartTheme();
+  Chart.defaults.color = ct.text;
+  Chart.defaults.borderColor = ct.border;
+  analyticsChartUpdaters.forEach(fn => fn());
+});
 
 /* ── AI Insights — render the server-side cached markdown ──────────────── */
 (function renderCachedInsight() {

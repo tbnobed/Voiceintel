@@ -302,8 +302,8 @@
 <div id="bulk-action-bar" aria-hidden="true"
      style="position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(120%);
             z-index:50; display:flex; align-items:center; gap:14px;
-            background:#1F1300; border:1px solid var(--border); border-radius:14px;
-            padding:12px 16px; box-shadow:0 12px 40px rgba(0,0,0,0.55);
+            background:var(--card); border:1px solid var(--border); border-radius:14px;
+            padding:12px 16px; box-shadow:var(--shadow-pop);
             transition: transform 220ms ease, opacity 180ms ease;
             opacity:0; pointer-events:none; visibility:hidden;">
   <span style="font-size:13px; color:var(--text);">
@@ -327,7 +327,7 @@
   {% if can_bulk_delete %}
   <span style="width:1px; height:22px; background:var(--border);"></span>
   <button type="button" id="bulk-delete-btn" class="btn"
-          style="background:#3A1414; border:1px solid #6B1F1F; color:#F0B4B4;"
+          style="background:var(--danger-bg); border:1px solid var(--danger-border); color:var(--danger-text);"
           title="Move selected voicemails to the Deleted folder">
     Delete
   </button>

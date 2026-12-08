@@ -186,16 +186,16 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             {% for seg in vm.transcript.speaker_segments %}
               {% set is_agent = seg.speaker == 'agent' %}
-              <div style="border:1px solid {{ 'rgba(247,206,91,0.24)' if is_agent else 'rgba(116,185,255,0.22)' }}; border-left:3px solid {{ 'var(--accent)' if is_agent else '#74b9ff' }}; border-radius:6px; padding:11px 13px; background:{{ 'rgba(247,206,91,0.035)' if is_agent else 'rgba(116,185,255,0.035)' }};">
+              <div style="border:1px solid {{ 'var(--agent-border)' if is_agent else 'var(--caller-border)' }}; border-left:3px solid {{ 'var(--accent)' if is_agent else 'var(--caller-accent)' }}; border-radius:6px; padding:11px 13px; background:{{ 'var(--agent-bg)' if is_agent else 'var(--caller-bg)' }};">
                 <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
-                  <span style="font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:{{ 'var(--accent)' if is_agent else '#9dcbff' }};">
+                  <span style="font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:{{ 'var(--accent)' if is_agent else 'var(--caller-label)' }};">
                     {{ 'Agent' if is_agent else 'Caller' }}{% if is_agent and vm.agent %} · {{ vm.agent }}{% endif %}
                   </span>
                   <span style="margin-left:auto; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums;">
                     {{ '%d:%02d'|format(seg.start|int // 60, seg.start|int % 60) }}
                   </span>
                 </div>
-                <div style="font-size:13.5px; line-height:1.65; color:#fff; white-space:pre-wrap;">{{ seg.text }}</div>
+                <div style="font-size:13.5px; line-height:1.65; color:var(--transcript); white-space:pre-wrap;">{{ seg.text }}</div>
               </div>
             {% endfor %}
           </div>
@@ -225,7 +225,7 @@
             {{ vm.transcript.error }}
           </div>
         {% elif vm.processing_status == 'no_speech' %}
-          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-m); border-radius:6px; padding:14px 18px; font-size:13px; color:var(--sub);">
+          <div style="background:var(--pill-mute-bg); border:1px solid var(--border-m); border-radius:6px; padding:14px 18px; font-size:13px; color:var(--sub);">
             No speech was detected in this recording. The audio may be silent, contain only background noise, or be too short to transcribe.
           </div>
         {% else %}
@@ -249,7 +249,7 @@
           <div class="segment">
             <span class="seg-t">{{ '%d:%02d'|format(seg.start|int // 60, seg.start|int % 60) }}</span>
             {% if seg.speaker %}
-              <span style="font-size:9px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:{{ 'var(--accent)' if seg.speaker == 'agent' else '#9dcbff' }};">
+              <span style="font-size:9px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:{{ 'var(--accent)' if seg.speaker == 'agent' else 'var(--caller-label)' }};">
                 {{ 'Agent' if seg.speaker == 'agent' else 'Caller' }}
               </span>
             {% endif %}
@@ -382,7 +382,7 @@
                    on click. The form posts the value as `due_at`. -->
               <input type="text" name="due_at" id="due-at-input" class="filter-input"
                      placeholder="Click to pick a date and time…" readonly
-                     style="cursor:pointer; background-color:rgba(0,0,0,0.18);" />
+                     style="cursor:pointer; background-color:var(--input-tint);" />
             </div>
             <div class="filter-group">
               <label>Instructions (optional)</label>
@@ -692,25 +692,50 @@ function regenerateAiSummary(id) {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/dark.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
 <style>
-  /* Tweak flatpickr's popup calendar so its dark theme matches VoiceIntel. */
+  /* Theme flatpickr's popup calendar to match VoiceIntel in both dark and light modes. */
   .flatpickr-calendar {
-    background: #1a1612;
-    border: 1px solid var(--border-m);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-pop);
     font-size: 12px;
+  }
+  .flatpickr-calendar .flatpickr-months .flatpickr-month,
+  .flatpickr-calendar .flatpickr-weekdays,
+  .flatpickr-calendar span.flatpickr-weekday,
+  .flatpickr-calendar .flatpickr-current-month .flatpickr-monthDropdown-months {
+    background: var(--card);
+    color: var(--sub);
+  }
+  .flatpickr-calendar .flatpickr-months .flatpickr-prev-month,
+  .flatpickr-calendar .flatpickr-months .flatpickr-next-month {
+    color: var(--sub);
+    fill: var(--sub);
   }
   .flatpickr-calendar .flatpickr-day.selected,
   .flatpickr-calendar .flatpickr-day.selected:hover {
     background: var(--accent);
     border-color: var(--accent);
-    color: #000;
+    color: var(--accent-fg);
   }
   .flatpickr-calendar .flatpickr-day.today { border-color: var(--accent); }
   .flatpickr-calendar .flatpickr-day { color: var(--vanilla); }
+  .flatpickr-calendar .flatpickr-day:hover {
+    background: var(--card-hi);
+    border-color: var(--border);
+  }
   .flatpickr-calendar .flatpickr-day.flatpickr-disabled,
   .flatpickr-calendar .flatpickr-day.prevMonthDay,
   .flatpickr-calendar .flatpickr-day.nextMonthDay {
     color: var(--muted);
+  }
+  .flatpickr-calendar .flatpickr-time,
+  .flatpickr-calendar .flatpickr-time input,
+  .flatpickr-calendar .flatpickr-time .flatpickr-am-pm {
+    background: var(--card);
+    color: var(--text);
+  }
+  .flatpickr-calendar .flatpickr-time {
+    border-top: 1px solid var(--border-m);
   }
 </style>
 <script>

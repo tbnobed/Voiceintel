@@ -175,69 +175,87 @@ function copyWebhookUrl() {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-  Chart.defaults.color = 'rgba(175,155,70,0.5)';
+  function getChartTheme() {
+    const light = document.documentElement.dataset.theme === 'light';
+    return {
+      text:         light ? '#544A34'                : 'rgba(175,155,70,0.5)',
+      tick:         light ? '#786D56'                : 'rgba(175,155,70,0.4)',
+      grid:         light ? 'rgba(120,96,36,0.10)'   : 'rgba(175,155,70,0.06)',
+      gold:         light ? 'rgba(154,111,8,'        : 'rgba(247,206,91,',
+      urgent:       light ? 'rgba(200,62,33,'        : 'rgba(224,92,58,',
+      neutral:      light ? 'rgba(120,109,86,0.38)'  : 'rgba(175,155,70,0.35)',
+      tooltip: {
+        backgroundColor: light ? '#FFFFFF'               : '#1a1400',
+        borderColor:     light ? 'rgba(120,96,36,0.22)'  : 'rgba(175,155,70,0.25)',
+        borderWidth: 1,
+        titleColor:      light ? '#786D56'               : 'rgba(175,155,70,0.6)',
+        bodyColor:       light ? '#1F1B12'               : '#DFD6A7',
+        padding: 10,
+      },
+    };
+  }
+
+  let ct = getChartTheme();
+  Chart.defaults.color = ct.text;
   Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
   Chart.defaults.font.size = 11;
 
-  const tooltipDefaults = {
-    backgroundColor: '#1a1400',
-    borderColor: 'rgba(175,155,70,0.25)',
-    borderWidth: 1,
-    titleColor: 'rgba(175,155,70,0.6)',
-    bodyColor: '#DFD6A7',
-    padding: 10,
-  };
-
-  const GOLD   = 'rgba(247,206,91,';
-  const URGENT = 'rgba(224,92,58,';
+  const dashboardCharts = [];
 
   /* ── Sentiment donut (mirrors analytics page) ─────────────────────────── */
   const sentData = {{ sentiment_dist | tojson }};
   const sentCanvas = document.getElementById('sentimentChart');
-  if (sentCanvas && Object.keys(sentData).length) {
-    const labels = Object.keys(sentData);
+  let sentChart = null;
+  const sentLabels = Object.keys(sentData);
+  if (sentCanvas && sentLabels.length) {
     const values = Object.values(sentData);
-    const colors = labels.map(l =>
-      l === 'positive' ? GOLD + '0.75)' :
-      l === 'negative' ? URGENT + '0.75)' :
-                         'rgba(175,155,70,0.35)'
+    const sentimentColors = (theme) => sentLabels.map(l =>
+      l === 'positive' ? theme.gold + '0.78)' :
+      l === 'negative' ? theme.urgent + '0.78)' :
+                         theme.neutral
     );
     sentCanvas.style.cursor = 'pointer';
     sentCanvas.title = 'Click a slice to see the messages';
-    new Chart(sentCanvas.getContext('2d'), {
+    sentChart = new Chart(sentCanvas.getContext('2d'), {
       type: 'doughnut',
-      data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 0, hoverOffset: 6 }] },
+      data: { labels: sentLabels, datasets: [{ data: values, backgroundColor: sentimentColors(ct), borderWidth: 0, hoverOffset: 6 }] },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         cutout: '65%',
         plugins: {
-          legend: { position: 'bottom', labels: { padding: 14, boxWidth: 10, font: { size: 11 } } },
-          tooltip: { ...tooltipDefaults, callbacks: { afterLabel: () => 'Click to view messages' } },
+          legend: { position: 'bottom', labels: { padding: 14, boxWidth: 10, font: { size: 11 }, color: ct.text } },
+          tooltip: { ...ct.tooltip, callbacks: { afterLabel: () => 'Click to view messages' } },
         },
         onClick: (_evt, elements) => {
           if (!elements.length) return;
-          const label = labels[elements[0].index];
+          const label = sentLabels[elements[0].index];
           if (label) window.location.href = '/voicemails?sentiment=' + encodeURIComponent(label);
         },
       },
+    });
+    dashboardCharts.push(() => {
+      sentChart.data.datasets[0].backgroundColor = sentimentColors(ct);
+      sentChart.options.plugins.legend.labels.color = ct.text;
+      Object.assign(sentChart.options.plugins.tooltip, ct.tooltip);
+      sentChart.update();
     });
   }
 
   const trend = {{ daily_trend | tojson }};
   if (trend.length) {
     const ctx = document.getElementById('trendChart').getContext('2d');
-    new Chart(ctx, {
+    const trendChart = new Chart(ctx, {
       type: 'bar',
       data: {
         labels: trend.map(d => d.day.slice(5)),
         datasets: [{
           data: trend.map(d => d.count),
-          backgroundColor: 'rgba(247,206,91,0.18)',
-          borderColor: 'rgba(247,206,91,0.6)',
+          backgroundColor: ct.gold + '0.22)',
+          borderColor: ct.gold + '0.70)',
           borderWidth: 1,
           borderRadius: 3,
-          hoverBackgroundColor: 'rgba(247,206,91,0.30)',
+          hoverBackgroundColor: ct.gold + '0.35)',
         }]
       },
       options: {
@@ -245,30 +263,40 @@ function copyWebhookUrl() {
         maintainAspectRatio: false,
         plugins: {
           legend: { display: false },
-          tooltip: {
-            backgroundColor: '#1a1400',
-            borderColor: 'rgba(175,155,70,0.25)',
-            borderWidth: 1,
-            titleColor: 'rgba(175,155,70,0.6)',
-            bodyColor: '#DFD6A7',
-            padding: 10,
-          }
+          tooltip: { ...ct.tooltip },
         },
         scales: {
           y: {
             beginAtZero: true,
-            ticks: { stepSize: 1, color: 'rgba(175,155,70,0.4)', font: { size: 10 } },
-            grid: { color: 'rgba(175,155,70,0.06)' },
+            ticks: { stepSize: 1, color: ct.tick, font: { size: 10 } },
+            grid: { color: ct.grid },
             border: { display: false },
           },
           x: {
-            ticks: { color: 'rgba(175,155,70,0.4)', font: { size: 10 } },
+            ticks: { color: ct.tick, font: { size: 10 } },
             grid: { display: false },
             border: { display: false },
           }
         }
       }
     });
+    dashboardCharts.push(() => {
+      const ds = trendChart.data.datasets[0];
+      ds.backgroundColor = ct.gold + '0.22)';
+      ds.borderColor = ct.gold + '0.70)';
+      ds.hoverBackgroundColor = ct.gold + '0.35)';
+      Object.assign(trendChart.options.plugins.tooltip, ct.tooltip);
+      trendChart.options.scales.y.ticks.color = ct.tick;
+      trendChart.options.scales.y.grid.color = ct.grid;
+      trendChart.options.scales.x.ticks.color = ct.tick;
+      trendChart.update();
+    });
   }
+
+  window.addEventListener('voiceintel-theme-change', () => {
+    ct = getChartTheme();
+    Chart.defaults.color = ct.text;
+    dashboardCharts.forEach(fn => fn());
+  });
 </script>
 {% endblock %}
