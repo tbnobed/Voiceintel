@@ -76,7 +76,13 @@ class TranscriptionService:
     def __init__(self, model_size="base"):
         self.model_size = model_size
 
-    def transcribe(self, file_path: str) -> dict:
+    def transcribe(
+        self,
+        file_path: str,
+        word_timestamps: bool = False,
+        vad_filter: bool = True,
+        drop_unlikely_speech: bool = False,
+    ) -> dict:
         start = time.time()
         result = {
             "text": None,
@@ -106,9 +112,9 @@ class TranscriptionService:
                 segments_gen, info = model.transcribe(
                     file_path,
                     beam_size=5,
-                    vad_filter=True,
-                    vad_parameters={"min_silence_duration_ms": 500},
-                    word_timestamps=True,
+                    vad_filter=vad_filter,
+                    vad_parameters={"min_silence_duration_ms": 500} if vad_filter else None,
+                    word_timestamps=word_timestamps,
                 )
 
                 segments_list = []
@@ -116,6 +122,15 @@ class TranscriptionService:
                 full_text_parts = []
 
                 for seg in segments_gen:
+                    # Whisper's own "this was not speech" signal: high
+                    # no-speech probability with low decoding confidence.
+                    # Used for single-speaker channels, where leftover bleed
+                    # can otherwise be hallucinated into words.
+                    if drop_unlikely_speech and (
+                        getattr(seg, "no_speech_prob", 0.0) > 0.6
+                        and getattr(seg, "avg_logprob", 0.0) < -1.0
+                    ):
+                        continue
                     text = seg.text.strip()
                     segments_list.append({
                         "start": round(seg.start, 2),
@@ -175,12 +190,20 @@ class TranscriptionService:
         mixed_transcription: dict | None = None,
     ) -> dict:
         """
-        Transcribe each channel of a stereo call independently and return
-        timestamped Agent/Caller turns. Speaker roles come from the channel
-        mapping, not an AI guess.
+        Produce Agent/Caller turns for a stereo Five9 recording.
 
-        The caller should preserve the normal mixed-channel transcript when
-        this method returns an error or no speaker segments.
+        Each channel is reduced to the stretches where it carries its own
+        speaker (cross-channel bleed is dropped), then transcribed independently, so
+        every word comes from the audio of the person who said it. Roles come
+        from the channel mapping, not an AI guess.
+
+        `mixed_transcription` is accepted for call compatibility; the mixed
+        transcript remains the record's full text, but its timings are not
+        used for attribution because Whisper word timings drift at speaker
+        changes.
+
+        On any error no labels are returned and the caller keeps the mixed
+        transcript.
         """
         from app.services import audio_service
 
@@ -198,76 +221,55 @@ class TranscriptionService:
         if split_error:
             return {"speaker_segments": [], "error": split_error}
 
-        # Use the mixed transcript's timestamps (word-level when available) so
-        # channel bleed cannot cause Whisper to merge an Agent and Caller
-        # exchange into one role, and brief overlaps do not discard the call.
-        if mixed_transcription is not None:
-            try:
-                speaker_segments, label_error = audio_service.label_segments_by_channel(
-                    paths,
-                    mixed_transcription.get("segments") or [],
-                    agent_channel,
-                    words=mixed_transcription.get("words") or None,
-                )
-            finally:
-                for path in paths.values():
-                    try:
-                        os.remove(path)
-                    except OSError:
-                        pass
-            if label_error:
-                return {"speaker_segments": [], "error": label_error}
-            return {"speaker_segments": speaker_segments, "error": None}
-
+        temp_files = list(paths.values())
         caller_channel = "right" if agent_channel == "left" else "left"
-        channel_roles = {
-            agent_channel: "agent",
-            caller_channel: "caller",
-        }
-        speaker_segments = []
-        errors = []
-
+        roles = {agent_channel: "agent", caller_channel: "caller"}
         try:
+            masks, mask_error = audio_service.build_channel_activity_masks(paths)
+            if mask_error:
+                return {"speaker_segments": [], "error": mask_error}
+
+            channel_words = {}
             for channel in ("left", "right"):
-                channel_result = self.transcribe(paths[channel])
-                if channel_result.get("error"):
-                    errors.append(f"{channel.title()} channel: {channel_result['error']}")
+                if not masks[channel].any():
+                    channel_words[channel] = []
                     continue
-                for segment in channel_result.get("segments") or []:
-                    if not (segment.get("text") or "").strip():
-                        continue
-                    speaker_segments.append({
-                        "start": segment["start"],
-                        "end": segment["end"],
-                        "text": segment["text"],
-                        "speaker": channel_roles[channel],
-                    })
+                compact_path = paths[channel][:-4] + "_speech.wav"
+                temp_files.append(compact_path)
+                time_map = audio_service.write_compacted_channel(
+                    paths[channel], masks[channel], compact_path
+                )
+                # Silence is already removed (only this speaker's stretches
+                # remain, separated by fixed pauses), so Whisper's own VAD is
+                # disabled; its chunk joining misplaces boundary words.
+                channel_result = self.transcribe(
+                    compact_path,
+                    word_timestamps=True,
+                    vad_filter=False,
+                    drop_unlikely_speech=True,
+                )
+                if channel_result.get("error"):
+                    return {
+                        "speaker_segments": [],
+                        "error": f"{channel.title()} channel: {channel_result['error']}",
+                    }
+                channel_words[channel] = audio_service.restore_word_times(
+                    channel_result.get("words") or [], time_map
+                )
         finally:
-            for path in paths.values():
+            for path in temp_files:
                 try:
                     os.remove(path)
                 except OSError:
                     pass
 
-        speaker_segments.sort(
-            key=lambda segment: (
-                segment["start"],
-                0 if segment["speaker"] == "agent" else 1,
-                segment["end"],
-            )
+        speaker_segments = build_speaker_turns(
+            {roles[ch]: words for ch, words in channel_words.items()}
         )
-        # A partial channel result must never replace the complete mixed
-        # transcript in the UI. If either channel fails, callers retain the
-        # existing unlabeled transcript and receive a visible fallback notice.
-        if errors:
-            return {
-                "speaker_segments": [],
-                "error": "; ".join(errors),
-            }
         if not speaker_segments:
             return {
                 "speaker_segments": [],
-                "error": "; ".join(errors) or "No speech found in either stereo channel.",
+                "error": "No speech found in either stereo channel.",
             }
 
         logger.info(
@@ -277,7 +279,62 @@ class TranscriptionService:
             len(speaker_segments),
             agent_channel,
         )
-        return {
-            "speaker_segments": speaker_segments,
-            "error": "; ".join(errors) if errors else None,
-        }
+        return {"speaker_segments": speaker_segments, "error": None}
+
+
+_SENTENCE_END = (".", "?", "!")
+
+
+def _join_words(tokens):
+    text = "".join(tokens).strip()
+    return " ".join(text.split())
+
+
+def build_speaker_turns(words_by_speaker: dict, pause_split: float = 1.0) -> list:
+    """
+    Merge per-speaker word lists into ordered conversation turns.
+
+    Each speaker's words are first grouped into sentences (split on . ? ! or
+    a pause longer than `pause_split` seconds). Sentences from both speakers
+    are ordered by start time and consecutive sentences from the same speaker
+    are joined. Keeping sentences whole means a short backchannel ("Mm-hmm")
+    spoken during the other person's sentence is shown after that sentence
+    instead of cutting it in half.
+    """
+    sentences = []
+    for speaker, words in words_by_speaker.items():
+        current = []
+        for word in sorted(words, key=lambda w: w["start"]):
+            token = word.get("word") or ""
+            if not token.strip():
+                continue
+            if current and float(word["start"]) - float(current[-1]["end"]) > pause_split:
+                sentences.append((speaker, current))
+                current = []
+            current.append(word)
+            if token.strip().endswith(_SENTENCE_END):
+                sentences.append((speaker, current))
+                current = []
+        if current:
+            sentences.append((speaker, current))
+
+    sentences.sort(key=lambda item: (float(item[1][0]["start"]), 0 if item[0] == "agent" else 1))
+
+    turns = []
+    for speaker, words in sentences:
+        text = _join_words(w["word"] for w in words)
+        if not text:
+            continue
+        start = float(words[0]["start"])
+        end = float(words[-1]["end"])
+        if turns and turns[-1]["speaker"] == speaker:
+            turns[-1]["text"] = f"{turns[-1]['text']} {text}"
+            turns[-1]["end"] = round(max(turns[-1]["end"], end), 2)
+        else:
+            turns.append({
+                "start": round(start, 2),
+                "end": round(end, 2),
+                "text": text,
+                "speaker": speaker,
+            })
+    return turns

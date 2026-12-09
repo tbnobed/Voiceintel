@@ -49,65 +49,6 @@ class StereoAudioServiceTests(unittest.TestCase):
             self.assertIsNone(paths)
             self.assertIn("Expected stereo audio", error)
 
-    def test_labels_each_mixed_turn_by_its_louder_stereo_channel(self):
-        with tempfile.TemporaryDirectory() as directory:
-            source = os.path.join(directory, "agent-caller.wav")
-            with wave.open(source, "wb") as output:
-                output.setnchannels(2)
-                output.setsampwidth(2)
-                output.setframerate(16000)
-                # First second: agent on the left. Second second: caller on
-                # the right. A small opposite-channel signal models bleed.
-                output.writeframes(
-                    b"".join(struct.pack("<hh", 9000, 250) for _ in range(16000))
-                    + b"".join(struct.pack("<hh", 250, 9000) for _ in range(16000))
-                )
-
-            paths, error = audio_service.split_stereo_channels(source, directory)
-            self.assertIsNone(error)
-            labeled, label_error = audio_service.label_segments_by_channel(
-                paths,
-                [
-                    {"start": 0.0, "end": 1.0, "text": "Agent greeting"},
-                    {"start": 1.0, "end": 2.0, "text": "Caller reply"},
-                ],
-                agent_channel="left",
-            )
-
-            self.assertIsNone(label_error)
-            self.assertEqual(
-                [segment["speaker"] for segment in labeled],
-                ["agent", "caller"],
-            )
-
-    def test_turn_containing_both_speakers_rejects_labeled_view(self):
-        with tempfile.TemporaryDirectory() as directory:
-            source = os.path.join(directory, "merged-turn.wav")
-            with wave.open(source, "wb") as output:
-                output.setnchannels(2)
-                output.setsampwidth(2)
-                output.setframerate(16000)
-                # One Whisper segment (0-2s) that actually contains an
-                # agent-then-caller exchange: left speaks the first second,
-                # right speaks the second. Labeling it as one role would be
-                # confidently wrong, so the whole labeled view must be
-                # rejected.
-                output.writeframes(
-                    b"".join(struct.pack("<hh", 9000, 250) for _ in range(16000))
-                    + b"".join(struct.pack("<hh", 250, 9000) for _ in range(16000))
-                )
-
-            paths, error = audio_service.split_stereo_channels(source, directory)
-            self.assertIsNone(error)
-            labeled, label_error = audio_service.label_segments_by_channel(
-                paths,
-                [{"start": 0.0, "end": 2.0, "text": "Agent greeting Caller reply"}],
-                agent_channel="left",
-            )
-
-            self.assertEqual(labeled, [])
-            self.assertIsNotNone(label_error)
-
     def test_split_stereo_channels_uses_collision_proof_paths(self):
         with tempfile.TemporaryDirectory() as directory:
             source = os.path.join(directory, "call.wav")
@@ -122,106 +63,180 @@ class StereoAudioServiceTests(unittest.TestCase):
             self.assertNotEqual(first["left"], second["left"])
             self.assertNotEqual(first["right"], second["right"])
 
-    def test_word_timestamps_split_merged_exchange_and_tolerate_overlap(self):
-        with tempfile.TemporaryDirectory() as directory:
-            source = os.path.join(directory, "exchange.wav")
-            with wave.open(source, "wb") as output:
-                output.setnchannels(2)
-                output.setsampwidth(2)
-                output.setframerate(16000)
-                # 0.0-1.0s: caller (right) asks "Are you there?"
-                # 1.0-1.5s: brief overlap (both loud) during "Mm-hmm."
-                # 1.5-2.0s: agent (left) clearly says "Yes."
-                # 2.0-3.0s: caller (right) says "Great thanks."
-                output.writeframes(
-                    b"".join(struct.pack("<hh", 200, 9000) for _ in range(16000))
-                    + b"".join(struct.pack("<hh", 6000, 5800) for _ in range(8000))
-                    + b"".join(struct.pack("<hh", 9000, 200) for _ in range(8000))
-                    + b"".join(struct.pack("<hh", 200, 9000) for _ in range(16000))
-                )
+    def _write_stereo(self, path, left, right):
+        import numpy as np
+        stereo = np.empty(len(left) * 2, dtype="<i2")
+        stereo[0::2] = left
+        stereo[1::2] = right
+        with wave.open(path, "wb") as output:
+            output.setnchannels(2)
+            output.setsampwidth(2)
+            output.setframerate(16000)
+            output.writeframes(stereo.tobytes())
 
+    def _tone(self, seconds, amplitude, freq=220.0):
+        import numpy as np
+        t = np.arange(int(16000 * seconds)) / 16000.0
+        return (amplitude * np.sin(2 * np.pi * freq * t)).astype("<i2")
+
+    def test_activity_masks_silence_cross_channel_bleed(self):
+        import numpy as np
+        silence = np.zeros(16000, dtype="<i2")
+        agent = self._tone(1.0, 9000)
+        caller = self._tone(1.0, 9000, freq=330.0)
+        # 0-1s silence, 1-2s agent on left (bleed 8% on right),
+        # 2-3s silence, 3-4s caller on right (bleed 8% on left), 4-5s silence.
+        left = np.concatenate([silence, agent, silence, (caller * 0.08).astype("<i2"), silence])
+        right = np.concatenate([silence, (agent * 0.08).astype("<i2"), silence, caller, silence])
+        with tempfile.TemporaryDirectory() as directory:
+            source = os.path.join(directory, "call.wav")
+            self._write_stereo(source, left, right)
             paths, error = audio_service.split_stereo_channels(source, directory)
             self.assertIsNone(error)
-            labeled, label_error = audio_service.label_segments_by_channel(
-                paths,
-                [{"start": 0.0, "end": 3.0, "text": "Are you there? Mm-hmm. Yes. Great thanks."}],
-                agent_channel="left",
-                words=[
-                    {"start": 0.0, "end": 0.3, "word": " Are"},
-                    {"start": 0.3, "end": 0.6, "word": " you"},
-                    {"start": 0.6, "end": 1.0, "word": " there?"},
-                    {"start": 1.0, "end": 1.5, "word": " Mm-hmm."},
-                    {"start": 1.5, "end": 2.0, "word": " Yes."},
-                    {"start": 2.0, "end": 2.5, "word": " Great"},
-                    {"start": 2.5, "end": 3.0, "word": " thanks."},
-                ],
-            )
+            masks, mask_error = audio_service.build_channel_activity_masks(paths)
+            self.assertIsNone(mask_error)
 
-            self.assertIsNone(label_error)
-            self.assertEqual(
-                [(t["speaker"], t["text"]) for t in labeled],
-                [
-                    ("caller", "Are you there? Mm-hmm."),
-                    ("agent", "Yes."),
-                    ("caller", "Great thanks."),
-                ],
-            )
+            frames_per_second = int(1 / audio_service.FRAME_SECONDS)
 
-    def test_word_timestamps_still_reject_dual_mono_audio(self):
+            def active(mask, second):
+                start = int((second + 0.4) * frames_per_second)
+                end = int((second + 0.6) * frames_per_second)
+                return bool(mask[start:end].all())
+
+            self.assertTrue(active(masks["left"], 1))     # agent speaking
+            self.assertFalse(active(masks["right"], 1))   # agent bleed silenced
+            self.assertTrue(active(masks["right"], 3))    # caller speaking
+            self.assertFalse(active(masks["left"], 3))    # caller bleed silenced
+
+            compact = os.path.join(directory, "left_speech.wav")
+            time_map = audio_service.write_compacted_channel(paths["left"], masks["left"], compact)
+            # Only the agent's own stretch (padded) is kept; caller bleed is dropped.
+            self.assertEqual(len(time_map), 1)
+            self.assertLess(time_map[0]["orig_start"], 1.0)
+            self.assertGreater(time_map[0]["orig_end"], 2.0)
+            self.assertLess(time_map[0]["orig_end"], 3.0)
+
+    def test_activity_masks_keep_both_channels_during_true_overlap(self):
+        import numpy as np
+        agent = self._tone(2.0, 9000)
+        caller = self._tone(2.0, 8000, freq=330.0)
+        silence = np.zeros(16000, dtype="<i2")
+        left = np.concatenate([agent, agent[:16000], silence, (caller * 0.05).astype("<i2")])
+        right = np.concatenate([(agent * 0.05).astype("<i2"), caller[:16000], silence, caller])
+        with tempfile.TemporaryDirectory() as directory:
+            source = os.path.join(directory, "overlap.wav")
+            self._write_stereo(source, left, right)
+            paths, _ = audio_service.split_stereo_channels(source, directory)
+            masks, mask_error = audio_service.build_channel_activity_masks(paths)
+            self.assertIsNone(mask_error)
+            overlap = slice(int(2.3 / audio_service.FRAME_SECONDS), int(2.7 / audio_service.FRAME_SECONDS))
+            self.assertTrue(masks["left"][overlap].all())
+            self.assertTrue(masks["right"][overlap].all())
+
+    def test_activity_masks_reject_dual_mono_audio(self):
+        tone = self._tone(3.0, 7000)
         with tempfile.TemporaryDirectory() as directory:
             source = os.path.join(directory, "dual-mono.wav")
-            with wave.open(source, "wb") as output:
-                output.setnchannels(2)
-                output.setsampwidth(2)
-                output.setframerate(16000)
-                # Identical signal on both channels — unseparated dual mono.
-                output.writeframes(
-                    b"".join(struct.pack("<hh", 7000, 7000) for _ in range(32000))
-                )
+            self._write_stereo(source, tone, tone)
+            paths, _ = audio_service.split_stereo_channels(source, directory)
+            masks, mask_error = audio_service.build_channel_activity_masks(paths)
+            self.assertIsNone(masks)
+            self.assertIn("not separated", mask_error)
 
-            paths, error = audio_service.split_stereo_channels(source, directory)
-            self.assertIsNone(error)
-            labeled, label_error = audio_service.label_segments_by_channel(
-                paths,
-                [{"start": 0.0, "end": 2.0, "text": "Hello there"}],
-                agent_channel="left",
-                words=[
-                    {"start": 0.0, "end": 1.0, "word": " Hello"},
-                    {"start": 1.0, "end": 2.0, "word": " there"},
-                ],
-            )
 
-            self.assertEqual(labeled, [])
-            self.assertIsNotNone(label_error)
-            self.assertIn("not sufficiently separated", label_error)
+class SpeakerTurnBuilderTests(unittest.TestCase):
+    def test_compacted_word_times_map_back_to_original_recording(self):
+        time_map = [
+            {"orig_start": 2.0, "orig_end": 4.0, "compact_start": 0.0},
+            {"orig_start": 20.0, "orig_end": 21.0, "compact_start": 3.0},  # after a 1 s gap
+        ]
+        restored = audio_service.restore_word_times([
+            {"start": 0.5, "end": 0.9, "word": " Hello"},
+            {"start": 3.1, "end": 3.4, "word": " Can"},
+            {"start": 2.6, "end": 3.05, "word": " you"},  # mostly inside the gap
+        ], time_map)
+        self.assertEqual([(w["start"], w["end"]) for w in restored[:2]], [(2.5, 2.9), (20.1, 20.4)])
+        self.assertGreaterEqual(restored[2]["start"], 20.0)
+
+    def test_sentences_stay_whole_and_backchannel_follows(self):
+        from app.services.transcription_service import build_speaker_turns
+
+        turns = build_speaker_turns({
+            "agent": [
+                {"start": 0.0, "end": 0.4, "word": " How"},
+                {"start": 0.4, "end": 0.8, "word": " are"},
+                {"start": 0.8, "end": 1.2, "word": " you?"},
+                {"start": 3.0, "end": 3.3, "word": " Mm-hmm."},
+                {"start": 6.0, "end": 6.4, "word": " Okay."},
+            ],
+            "caller": [
+                {"start": 1.5, "end": 1.9, "word": " I've"},
+                {"start": 1.9, "end": 2.3, "word": " been"},
+                {"start": 2.3, "end": 2.9, "word": " splitting"},
+                {"start": 2.95, "end": 3.6, "word": " wood"},
+                {"start": 3.6, "end": 4.2, "word": " today."},
+                {"start": 4.4, "end": 4.8, "word": " It"},
+                {"start": 4.8, "end": 5.4, "word": " hurts."},
+            ],
+        })
+
+        self.assertEqual(
+            [(t["speaker"], t["text"]) for t in turns],
+            [
+                ("agent", "How are you?"),
+                # The backchannel starts mid-sentence but the sentence stays whole.
+                ("caller", "I've been splitting wood today."),
+                ("agent", "Mm-hmm."),
+                ("caller", "It hurts."),
+                ("agent", "Okay."),
+            ],
+        )
 
 
 class StereoSpeakerLabelTests(unittest.TestCase):
+    def _patch_masks(self, left, right):
+        import numpy as np
+        return patch(
+            "app.services.audio_service.build_channel_activity_masks",
+            return_value=({
+                "left": np.ones(10, dtype=bool),
+                "right": np.ones(10, dtype=bool),
+                "rate": 16000,
+                "frame_len": 320,
+            }, None),
+        )
+
     def test_right_agent_channel_assigns_roles_and_orders_turns(self):
         with tempfile.TemporaryDirectory() as directory:
             left = os.path.join(directory, "left.wav")
             right = os.path.join(directory, "right.wav")
-            open(left, "wb").close()
-            open(right, "wb").close()
+            for path in (left, right):
+                with wave.open(path, "wb") as output:
+                    output.setnchannels(1)
+                    output.setsampwidth(2)
+                    output.setframerate(16000)
+                    output.writeframes(struct.pack("<h", 1000) * 3200)
 
             service = TranscriptionService()
+            calls = []
 
-            def fake_transcribe(path):
-                if path == left:
-                    return {
-                        "segments": [{"start": 4.0, "end": 5.0, "text": "Caller question"}],
-                        "error": None,
-                    }
-                return {
-                    "segments": [{"start": 1.0, "end": 3.0, "text": "Agent greeting"}],
-                    "error": None,
-                }
+            def fake_transcribe(path, word_timestamps=False, vad_filter=True, drop_unlikely_speech=False):
+                calls.append((path, word_timestamps and not vad_filter))
+                if path.startswith(left[:-4]):
+                    return {"words": [
+                        {"start": 4.0, "end": 4.5, "word": " Caller"},
+                        {"start": 4.5, "end": 5.0, "word": " question?"},
+                    ], "error": None}
+                return {"words": [
+                    {"start": 1.0, "end": 2.0, "word": " Agent"},
+                    {"start": 2.0, "end": 3.0, "word": " greeting."},
+                ], "error": None}
 
             service.transcribe = fake_transcribe
             with patch(
                 "app.services.audio_service.split_stereo_channels",
                 return_value=({"left": left, "right": right}, None),
-            ):
+            ), self._patch_masks(left, right):
                 result = service.transcribe_stereo_channels(
                     "unused.wav",
                     directory,
@@ -229,23 +244,14 @@ class StereoSpeakerLabelTests(unittest.TestCase):
                 )
 
             self.assertIsNone(result["error"])
+            self.assertTrue(all(flag for _path, flag in calls))
+            self.assertTrue(all(path.endswith("_speech.wav") for path, _flag in calls))
             self.assertEqual(
-                result["speaker_segments"],
-                [
-                    {
-                        "start": 1.0,
-                        "end": 3.0,
-                        "text": "Agent greeting",
-                        "speaker": "agent",
-                    },
-                    {
-                        "start": 4.0,
-                        "end": 5.0,
-                        "text": "Caller question",
-                        "speaker": "caller",
-                    },
-                ],
+                [(s["speaker"], s["text"]) for s in result["speaker_segments"]],
+                [("agent", "Agent greeting."), ("caller", "Caller question?")],
             )
+            # Temporary channel and gated files are cleaned up.
+            self.assertFalse(any(name.endswith(".wav") for name in os.listdir(directory)))
 
     def test_stereo_failure_returns_safe_unlabeled_fallback(self):
         service = TranscriptionService()
@@ -262,24 +268,25 @@ class StereoSpeakerLabelTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             left = os.path.join(directory, "left.wav")
             right = os.path.join(directory, "right.wav")
-            open(left, "wb").close()
-            open(right, "wb").close()
+            for path in (left, right):
+                with wave.open(path, "wb") as output:
+                    output.setnchannels(1)
+                    output.setsampwidth(2)
+                    output.setframerate(16000)
+                    output.writeframes(struct.pack("<h", 1000) * 3200)
 
             service = TranscriptionService()
 
-            def fake_transcribe(path):
-                if path == left:
-                    return {
-                        "segments": [{"start": 0.0, "end": 1.0, "text": "Agent only"}],
-                        "error": None,
-                    }
-                return {"segments": [], "error": "Channel transcription failed"}
+            def fake_transcribe(path, word_timestamps=False, vad_filter=True, drop_unlikely_speech=False):
+                if path.startswith(left[:-4]):
+                    return {"words": [{"start": 0.0, "end": 1.0, "word": " Agent only"}], "error": None}
+                return {"words": [], "error": "Channel transcription failed"}
 
             service.transcribe = fake_transcribe
             with patch(
                 "app.services.audio_service.split_stereo_channels",
                 return_value=({"left": left, "right": right}, None),
-            ):
+            ), self._patch_masks(left, right):
                 result = service.transcribe_stereo_channels("unused.wav", directory)
 
             self.assertEqual(result["speaker_segments"], [])

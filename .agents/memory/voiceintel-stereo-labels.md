@@ -1,41 +1,39 @@
 ---
 name: VoiceIntel stereo Agent/Caller labels
-description: How Five9 stereo recordings must be labeled, and why whole-channel transcription mislabels turns
+description: How Five9 stereo recordings must be labeled, which approaches failed on real calls, and why
 ---
 
 # Five9 stereo Agent/Caller labeling
 
-Five9 stereo recordings have cross-channel bleed, and Whisper segments are not
-guaranteed single-speaker turns. Two approaches were tried:
+Production Five9 recordings are 2-channel stereo with cross-channel bleed.
+Approaches tried, in order:
 
-1. **Rejected:** transcribe each channel independently and label everything
-   from a channel with one role. Bleed lets Whisper pick up both speakers on
-   one channel, so consecutive Agent/Caller turns all get labeled Agent
-   (user-reported bug).
-2. **Rejected:** segment-level all-or-nothing RMS gating. On real multi-minute
-   Five9 calls, Whisper merges quick exchanges ("Are you still there? Mm-hmm.
-   Okay.") into one segment and brief backchannel overlaps happen constantly,
-   causing 100% of real calls to be rejected.
-3. **Current:** transcribe mixed audio once with `word_timestamps=True`,
-   attribute each word to the louder stereo channel (after 10th-percentile
-   noise-floor subtraction when quiet frames exist), resolve overlapped/quiet
-   words from the surrounding speaker, smooth weak mid-clause 1-word flips,
-   and group consecutive same-speaker words into Agent/Caller turns.
+1. **Rejected:** transcribe each RAW channel and label by channel. Bleed lets
+   Whisper transcribe both speakers on one channel.
+2. **Rejected:** segment-level loudness gating on the mixed transcript, with
+   all-or-nothing rejection. Whisper merges quick exchanges into one segment
+   and backchannel overlaps are constant, so 100% of real calls were rejected.
+3. **Rejected:** per-word loudness attribution on the mixed transcript (word
+   timestamps). Whisper word timings drift at speaker changes, so 1-2 words at
+   every boundary flipped speaker (user: "doesn't look right at all").
+4. **Current:** build per-channel activity masks (20 ms frames; keep a channel
+   only where it's speech-level and not far quieter than the other side, so
+   bleed is dropped but true overlap is kept; drop bursts <200 ms; pad 200 ms).
+   Write ONLY each channel's active stretches with fixed 1 s gaps, transcribe
+   each with Whisper VAD OFF + word timestamps + drop segments Whisper flags as
+   non-speech, map word times back, then build turns from whole sentences
+   ordered by start time.
 
-**Why:** labels must be deterministic, avoid cross-channel bleed duplication,
-split merged exchanges at word boundaries, and tolerate natural backchanneling
-while still rejecting unseparated dual-mono audio (<35% of voiced words having
->=1.25x channel dominance). Segment-level strict rejection stays as fallback
-when word timestamps are unavailable.
+**Why:** words come from the audio of the person who spoke them, so labels
+don't depend on fragile timestamp alignment. Whisper's built-in VAD must stay
+off for channels: it joins chunks with no pause and assigns the first word
+after a long silence to the earlier chunk. Recording-wide median bleed >0.6 →
+treat as unseparated and keep the mixed transcript.
 
 **How to apply:**
-- Agent channel side is `FIVE9_AGENT_CHANNEL` (default `left`); verify against
-  a known call before trusting labels in a new deployment.
-- Reprocessing must recompute or clear `speaker_segments` /
-  `speaker_label_error` — stale labels describing an old transcript are a
-  correctness bug.
-- Channel-split temp files need per-call unique names (uuid suffix); Five9
-  basenames collide across concurrent imports.
-- Only `source='sftp'` records get labels; email voicemails and legacy rows
-  stay on the mixed transcript. Production requires a Docker image rebuild to
-  pick this up.
+- Verify changes against a synthetic two-voice stereo call (TTS lines, 10-30%
+  bleed, overlap, noise) run through the real Whisper model, not just unit tests.
+- Agent side is `FIVE9_AGENT_CHANNEL` (default `left`).
+- Reprocessing must recompute or clear `speaker_segments`/`speaker_label_error`.
+- Temp channel files need uuid-unique names (Five9 basenames collide).
+- Only `source='sftp'` records get labels. Production needs a Docker rebuild.
