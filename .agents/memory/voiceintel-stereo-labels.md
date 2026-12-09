@@ -12,18 +12,21 @@ guaranteed single-speaker turns. Two approaches were tried:
    from a channel with one role. Bleed lets Whisper pick up both speakers on
    one channel, so consecutive Agent/Caller turns all get labeled Agent
    (user-reported bug).
-2. **Current:** keep the mixed transcript's turn boundaries and assign each
-   turn by per-window (~0.12 s) RMS dominance between the extracted left/right
-   channels.
+2. **Rejected:** segment-level all-or-nothing RMS gating. On real multi-minute
+   Five9 calls, Whisper merges quick exchanges ("Are you still there? Mm-hmm.
+   Okay.") into one segment and brief backchannel overlaps happen constantly,
+   causing 100% of real calls to be rejected.
+3. **Current:** transcribe mixed audio once with `word_timestamps=True`,
+   attribute each word to the louder stereo channel (after 10th-percentile
+   noise-floor subtraction when quiet frames exist), resolve overlapped/quiet
+   words from the surrounding speaker, smooth weak mid-clause 1-word flips,
+   and group consecutive same-speaker words into Agent/Caller turns.
 
-**Why:** labels must be deterministic and never confidently wrong. Safety rules
-baked into `label_segments_by_channel`:
-- A turn with clear speech on BOTH channels (an exchange merged into one
-  Whisper segment) rejects the entire labeled view — mixed transcript retained
-  with a visible notice.
-- Ambiguous/near-equal windows and silence neither support nor veto a label;
-  no distinct window at all → reject.
-- Any channel error → no labels at all (never partial).
+**Why:** labels must be deterministic, avoid cross-channel bleed duplication,
+split merged exchanges at word boundaries, and tolerate natural backchanneling
+while still rejecting unseparated dual-mono audio (<35% of voiced words having
+>=1.25x channel dominance). Segment-level strict rejection stays as fallback
+when word timestamps are unavailable.
 
 **How to apply:**
 - Agent channel side is `FIVE9_AGENT_CHANNEL` (default `left`); verify against

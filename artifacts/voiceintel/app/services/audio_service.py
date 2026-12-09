@@ -4,6 +4,12 @@ import subprocess
 import math
 import wave
 import uuid
+from array import array
+
+try:
+    import numpy as _np
+except ImportError:
+    _np = None
 
 logger = logging.getLogger(__name__)
 
@@ -133,48 +139,261 @@ def split_stereo_channels(input_path, output_dir):
     return paths, None
 
 
-def label_segments_by_channel(channel_paths, segments, agent_channel="left"):
+def _load_mono_pcm(wav_path):
+    """Load a mono 16-bit PCM WAV as (sample_rate, samples) for fast RMS slicing."""
+    with wave.open(wav_path, "rb") as audio:
+        if audio.getnchannels() != 1 or audio.getsampwidth() != 2:
+            raise ValueError("Unsupported extracted channel format.")
+        rate = audio.getframerate()
+        raw = audio.readframes(audio.getnframes())
+    if _np is not None:
+        samples = _np.frombuffer(raw, dtype="<i2")
+    else:
+        samples = array("h")
+        samples.frombytes(raw)
+    return rate, samples
+
+
+def _rms_slice(samples, rate, start, end):
+    """Compute RMS amplitude for [start, end] seconds of 16-bit PCM samples."""
+    total_len = len(samples)
+    if total_len == 0:
+        return 0.0
+    first = max(0, int(float(start) * rate))
+    last = min(total_len, max(first + 1, int(float(end) * rate)))
+    if first >= last:
+        return 0.0
+    if _np is not None:
+        chunk = samples[first:last].astype(_np.float64)
+        return float(_np.sqrt(_np.mean(chunk * chunk)))
+    chunk = samples[first:last]
+    total = sum(s * s for s in chunk)
+    return math.sqrt(total / len(chunk))
+
+
+def _estimate_noise_floor(samples, rate):
     """
-    Assign already-transcribed segments to the consistently louder channel.
+    Estimate steady background hum/hiss on a channel using the 10th-percentile
+    RMS over 0.25s frames. Returns 0.0 if the channel has no quiet frames
+    (e.g., a continuous single-speaker monologue) so voice energy is never
+    subtracted.
+    """
+    frame_len = max(1, int(rate * 0.25))
+    n_frames = len(samples) // frame_len
+    if n_frames < 4:
+        return 0.0
+    if _np is not None:
+        trimmed = samples[:n_frames * frame_len].reshape(n_frames, frame_len).astype(_np.float64)
+        frame_rms = _np.sqrt(_np.mean(trimmed * trimmed, axis=1))
+        p10 = float(_np.percentile(frame_rms, 10))
+        p90 = float(_np.percentile(frame_rms, 90))
+    else:
+        frame_rms = sorted(
+            math.sqrt(sum(s * s for s in samples[i * frame_len:(i + 1) * frame_len]) / frame_len)
+            for i in range(n_frames)
+        )
+        p10 = frame_rms[max(0, int(0.10 * (n_frames - 1)))]
+        p90 = frame_rms[min(n_frames - 1, int(0.90 * (n_frames - 1)))]
+    if p90 <= 0 or p10 >= 0.2 * p90:
+        return 0.0
+    return p10
 
-    Five9 files can contain some cross-channel bleed. Transcribing each
-    channel independently can therefore put two speakers into one channel's
-    transcript. Measuring short windows within each mixed-transcript segment
-    preserves the original turn boundaries while rejecting an exchange,
-    interruption, or overlapped speech inside a purported turn.
 
-    Returns (labeled_segments, error). If any speech window is ambiguous, the
-    caller should retain the mixed transcript rather than publish guesses.
+def _join_word_tokens(tokens):
+    """Join Whisper word tokens into natural text whether or not they carry leading spaces."""
+    parts = []
+    for tok in tokens:
+        if not tok:
+            continue
+        if parts and not tok[0].isspace() and not parts[-1][-1].isspace() and tok[0] not in ".,!?;:)'\"":
+            parts.append(" ")
+        parts.append(tok)
+    return "".join(parts).strip()
+
+
+def _label_words_by_channel(channel_data, words, agent_channel="left"):
+    """
+    Assign each Whisper word to the louder stereo channel, then merge
+    consecutive same-speaker words into clean Agent/Caller turns.
+
+    This handles two realities of phone recordings that break segment-level
+    gating:
+      1. Whisper frequently merges quick exchanges ("Are you still there?
+         Mm-hmm. Okay.") into one segment; word timestamps let us split at
+         the exact speaker change.
+      2. Brief overlaps/backchannels ("Mm-hmm", "Uh-huh") happen on almost
+         every multi-minute call; ambiguous words inherit their surrounding
+         speaker instead of discarding labels for the entire recording.
+
+    A recording-wide separation guard still rejects dual-mono / unseparated
+    files so we never publish guessed labels.
+    """
+    left_rate, left_samples = channel_data["left"]
+    right_rate, right_samples = channel_data["right"]
+    left_floor = _estimate_noise_floor(left_samples, left_rate)
+    right_floor = _estimate_noise_floor(right_samples, right_rate)
+
+    scored = []
+    voiced_count = 0
+    confident_count = 0
+    speech_floor = 40.0
+    min_ratio = 1.25
+
+    for item in words:
+        raw_word = item.get("word") or item.get("text") or ""
+        if not raw_word.strip():
+            continue
+        w_start = float(item.get("start", 0.0))
+        w_end = float(item.get("end", w_start))
+        if w_end < w_start:
+            w_end = w_start
+        # Pad ultra-short words (<60ms) slightly so RMS isn't measured on a
+        # handful of samples.
+        measure_start, measure_end = w_start, w_end
+        if measure_end - measure_start < 0.06:
+            pad = (0.06 - (measure_end - measure_start)) / 2.0
+            measure_start = max(0.0, measure_start - pad)
+            measure_end = measure_end + pad
+
+        left_sig = max(0.0, _rms_slice(left_samples, left_rate, measure_start, measure_end) - left_floor)
+        right_sig = max(0.0, _rms_slice(right_samples, right_rate, measure_start, measure_end) - right_floor)
+        louder = max(left_sig, right_sig)
+        quieter = min(left_sig, right_sig)
+
+        channel = None
+        ratio = 1.0
+        if louder >= speech_floor:
+            voiced_count += 1
+            ratio = louder / max(quieter, 1.0)
+            if ratio >= min_ratio:
+                channel = "left" if left_sig > right_sig else "right"
+                confident_count += 1
+
+        scored.append({
+            "start": w_start,
+            "end": w_end,
+            "word": raw_word,
+            "channel": channel,
+            "ratio": ratio,
+        })
+
+    if not scored:
+        return [], "No spoken words found for stereo speaker labeling."
+
+    # Reject dual-mono / unseparated recordings where neither channel
+    # consistently leads.
+    if voiced_count == 0 or confident_count == 0 or (confident_count / voiced_count) < 0.35:
+        return [], (
+            "Stereo channels are not sufficiently separated for speaker labeling; "
+            "mixed transcript retained."
+        )
+
+    # Resolve overlapped or quiet words by inheriting from the nearest
+    # confident speaker (preferring the ongoing speaker).
+    last_channel = None
+    for entry in scored:
+        if entry["channel"] is not None:
+            last_channel = entry["channel"]
+        elif last_channel is not None:
+            entry["channel"] = last_channel
+
+    # Backfill any leading unresolved words before the first confident word.
+    first_channel = next((e["channel"] for e in scored if e["channel"] is not None), None)
+    for entry in scored:
+        if entry["channel"] is None:
+            entry["channel"] = first_channel
+        else:
+            break
+
+    # Smooth isolated weak 1-word flips mid-clause (e.g., a stray bleed spike
+    # on a function word) while preserving genuine backchannels ("Yeah.",
+    # "Mm-hmm.", "Okay.") that have clear dominance or sit at a pause/sentence
+    # boundary.
+    n = len(scored)
+    for i in range(1, n - 1):
+        prev_e, curr_e, next_e = scored[i - 1], scored[i], scored[i + 1]
+        if (
+            prev_e["channel"] == next_e["channel"]
+            and curr_e["channel"] != prev_e["channel"]
+            and curr_e["ratio"] < 1.5
+            and (curr_e["start"] - prev_e["end"]) < 0.15
+            and (next_e["start"] - curr_e["end"]) < 0.15
+            and not prev_e["word"].rstrip().endswith((".", "?", "!"))
+        ):
+            curr_e["channel"] = prev_e["channel"]
+
+    # Group consecutive words with the same channel into Agent/Caller turns.
+    turns = []
+    cur_channel = None
+    cur_start = 0.0
+    cur_end = 0.0
+    cur_tokens = []
+
+    for entry in scored:
+        ch = entry["channel"]
+        if ch != cur_channel:
+            if cur_tokens:
+                text = _join_word_tokens(cur_tokens)
+                if text:
+                    turns.append({
+                        "start": round(cur_start, 2),
+                        "end": round(cur_end, 2),
+                        "text": text,
+                        "speaker": "agent" if cur_channel == agent_channel else "caller",
+                    })
+            cur_channel = ch
+            cur_start = entry["start"]
+            cur_end = entry["end"]
+            cur_tokens = [entry["word"]]
+        else:
+            cur_end = max(cur_end, entry["end"])
+            cur_tokens.append(entry["word"])
+
+    if cur_tokens:
+        text = _join_word_tokens(cur_tokens)
+        if text:
+            turns.append({
+                "start": round(cur_start, 2),
+                "end": round(cur_end, 2),
+                "text": text,
+                "speaker": "agent" if cur_channel == agent_channel else "caller",
+            })
+
+    if not turns:
+        return [], "Stereo speaker labeling produced no turns; mixed transcript retained."
+    return turns, None
+
+
+def label_segments_by_channel(channel_paths, segments, agent_channel="left", words=None):
+    """
+    Assign already-transcribed speech to the consistently louder stereo channel.
+
+    When word-level timestamps (`words`) are supplied, each word is attributed
+    to its dominant channel and consecutive same-speaker words are grouped into
+    Agent/Caller turns. This splits merged Whisper segments cleanly at speaker
+    boundaries and tolerates brief backchannel overlaps ("Mm-hmm", "Okay")
+    without discarding labels for the rest of the call.
+
+    When `words` is omitted, falls back to strict segment-level checking so a
+    merged multi-speaker segment is never mislabeled as one speaker.
     """
     if agent_channel not in {"left", "right"}:
         return [], f"Invalid Five9 agent channel {agent_channel!r}."
 
     try:
-        channel_data = {}
-        for channel in ("left", "right"):
-            with wave.open(channel_paths[channel], "rb") as audio:
-                if audio.getnchannels() != 1 or audio.getsampwidth() != 2:
-                    return [], f"{channel.title()} extracted channel has an unsupported format."
-                channel_data[channel] = (
-                    audio.getframerate(),
-                    audio.readframes(audio.getnframes()),
-                )
-    except (OSError, wave.Error) as exc:
+        channel_data = {
+            channel: _load_mono_pcm(channel_paths[channel])
+            for channel in ("left", "right")
+        }
+    except (OSError, wave.Error, ValueError) as exc:
         return [], f"Could not read extracted stereo channels: {exc}"
 
+    if words:
+        return _label_words_by_channel(channel_data, words, agent_channel=agent_channel)
+
     def rms_for_window(channel, start, end):
-        rate, raw = channel_data[channel]
-        first = max(0, int(float(start) * rate))
-        last = min(len(raw) // 2, max(first + 1, int(float(end) * rate)))
-        samples = raw[first * 2:last * 2]
-        if not samples:
-            return 0.0
-        total = 0
-        count = len(samples) // 2
-        for offset in range(0, len(samples), 2):
-            sample = int.from_bytes(samples[offset:offset + 2], "little", signed=True)
-            total += sample * sample
-        return math.sqrt(total / count)
+        rate, samples = channel_data[channel]
+        return _rms_slice(samples, rate, start, end)
 
     labeled = []
     for segment in segments or []:
@@ -183,10 +402,10 @@ def label_segments_by_channel(channel_paths, segments, agent_channel="left"):
             continue
         start = segment.get("start", 0)
         end = segment.get("end", start)
-        # A Whisper "segment" is not guaranteed to be a single speaker turn.
-        # Check dominance over short windows and reject the labeled view if the
-        # active channel switches, overlaps materially, or has no clear voice.
-        duration = max(0.01, float(end) - float(start))
+        # Without word timestamps, a Whisper "segment" is not guaranteed to be
+        # a single speaker turn. Check dominance over short windows and reject
+        # the labeled view if the active channel switches, overlaps materially,
+        # or has no clear voice.
         window_size = 0.12
         windows = []
         cursor = float(start)

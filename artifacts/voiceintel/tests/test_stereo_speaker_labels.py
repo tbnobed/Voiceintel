@@ -122,6 +122,79 @@ class StereoAudioServiceTests(unittest.TestCase):
             self.assertNotEqual(first["left"], second["left"])
             self.assertNotEqual(first["right"], second["right"])
 
+    def test_word_timestamps_split_merged_exchange_and_tolerate_overlap(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = os.path.join(directory, "exchange.wav")
+            with wave.open(source, "wb") as output:
+                output.setnchannels(2)
+                output.setsampwidth(2)
+                output.setframerate(16000)
+                # 0.0-1.0s: caller (right) asks "Are you there?"
+                # 1.0-1.5s: brief overlap (both loud) during "Mm-hmm."
+                # 1.5-2.0s: agent (left) clearly says "Yes."
+                # 2.0-3.0s: caller (right) says "Great thanks."
+                output.writeframes(
+                    b"".join(struct.pack("<hh", 200, 9000) for _ in range(16000))
+                    + b"".join(struct.pack("<hh", 6000, 5800) for _ in range(8000))
+                    + b"".join(struct.pack("<hh", 9000, 200) for _ in range(8000))
+                    + b"".join(struct.pack("<hh", 200, 9000) for _ in range(16000))
+                )
+
+            paths, error = audio_service.split_stereo_channels(source, directory)
+            self.assertIsNone(error)
+            labeled, label_error = audio_service.label_segments_by_channel(
+                paths,
+                [{"start": 0.0, "end": 3.0, "text": "Are you there? Mm-hmm. Yes. Great thanks."}],
+                agent_channel="left",
+                words=[
+                    {"start": 0.0, "end": 0.3, "word": " Are"},
+                    {"start": 0.3, "end": 0.6, "word": " you"},
+                    {"start": 0.6, "end": 1.0, "word": " there?"},
+                    {"start": 1.0, "end": 1.5, "word": " Mm-hmm."},
+                    {"start": 1.5, "end": 2.0, "word": " Yes."},
+                    {"start": 2.0, "end": 2.5, "word": " Great"},
+                    {"start": 2.5, "end": 3.0, "word": " thanks."},
+                ],
+            )
+
+            self.assertIsNone(label_error)
+            self.assertEqual(
+                [(t["speaker"], t["text"]) for t in labeled],
+                [
+                    ("caller", "Are you there? Mm-hmm."),
+                    ("agent", "Yes."),
+                    ("caller", "Great thanks."),
+                ],
+            )
+
+    def test_word_timestamps_still_reject_dual_mono_audio(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = os.path.join(directory, "dual-mono.wav")
+            with wave.open(source, "wb") as output:
+                output.setnchannels(2)
+                output.setsampwidth(2)
+                output.setframerate(16000)
+                # Identical signal on both channels — unseparated dual mono.
+                output.writeframes(
+                    b"".join(struct.pack("<hh", 7000, 7000) for _ in range(32000))
+                )
+
+            paths, error = audio_service.split_stereo_channels(source, directory)
+            self.assertIsNone(error)
+            labeled, label_error = audio_service.label_segments_by_channel(
+                paths,
+                [{"start": 0.0, "end": 2.0, "text": "Hello there"}],
+                agent_channel="left",
+                words=[
+                    {"start": 0.0, "end": 1.0, "word": " Hello"},
+                    {"start": 1.0, "end": 2.0, "word": " there"},
+                ],
+            )
+
+            self.assertEqual(labeled, [])
+            self.assertIsNotNone(label_error)
+            self.assertIn("not sufficiently separated", label_error)
+
 
 class StereoSpeakerLabelTests(unittest.TestCase):
     def test_right_agent_channel_assigns_roles_and_orders_turns(self):

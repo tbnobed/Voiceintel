@@ -82,6 +82,7 @@ class TranscriptionService:
             "text": None,
             "language": None,
             "segments": [],
+            "words": [],
             "processing_time": None,
             "error": None,
         }
@@ -107,9 +108,11 @@ class TranscriptionService:
                     beam_size=5,
                     vad_filter=True,
                     vad_parameters={"min_silence_duration_ms": 500},
+                    word_timestamps=True,
                 )
 
                 segments_list = []
+                words_list = []
                 full_text_parts = []
 
                 for seg in segments_gen:
@@ -120,10 +123,20 @@ class TranscriptionService:
                         "text":  text,
                     })
                     full_text_parts.append(text)
+                    for w in getattr(seg, "words", None) or []:
+                        w_text = getattr(w, "word", "") or ""
+                        if not w_text.strip():
+                            continue
+                        words_list.append({
+                            "start": round(float(w.start), 3),
+                            "end":   round(float(w.end), 3),
+                            "word":  w_text,
+                        })
 
                 result["text"] = " ".join(full_text_parts)
                 result["language"] = info.language
                 result["segments"] = segments_list
+                result["words"] = words_list
                 result["processing_time"] = round(time.time() - start, 2)
 
             logger.info(
@@ -185,14 +198,16 @@ class TranscriptionService:
         if split_error:
             return {"speaker_segments": [], "error": split_error}
 
-        # Use the mixed transcript's timestamps so channel bleed cannot cause
-        # Whisper to merge an Agent and Caller exchange into one role.
+        # Use the mixed transcript's timestamps (word-level when available) so
+        # channel bleed cannot cause Whisper to merge an Agent and Caller
+        # exchange into one role, and brief overlaps do not discard the call.
         if mixed_transcription is not None:
             try:
                 speaker_segments, label_error = audio_service.label_segments_by_channel(
                     paths,
                     mixed_transcription.get("segments") or [],
                     agent_channel,
+                    words=mixed_transcription.get("words") or None,
                 )
             finally:
                 for path in paths.values():
