@@ -123,6 +123,7 @@ def create_app():
         _seed_five9_teams()
         _seed_admin_user()
         _backfill_five9_recordings()
+        _clear_ungrounded_ai_caller_names()
 
     _start_insights_scheduler(app)
     _start_sftp_server(app)
@@ -596,6 +597,40 @@ def _backfill_five9_recordings():
         )
     else:
         log.debug("Five9 recording backfill: nothing to repair")
+
+
+def _clear_ungrounded_ai_caller_names():
+    """
+    Remove stored AI caller names that the caller never actually said.
+
+    Older summaries could invent a surname (copied from a prompt example) or
+    take the agent's greeting as the caller's name on Five9 calls. The same
+    check that now guards new summaries is applied to existing rows, so bad
+    names disappear without regenerating every summary. Safe on every boot.
+    """
+    import logging as _logging
+
+    from app.models.voicemail import Insight, Transcript
+    from app.services.ai_summary_service import build_model_transcript, name_is_grounded
+
+    log = _logging.getLogger(__name__)
+    rows = (
+        db.session.query(Insight, Transcript)
+        .join(Transcript, Transcript.voicemail_id == Insight.voicemail_id)
+        .filter(Insight.ai_caller_name.isnot(None))
+        .all()
+    )
+    cleared = 0
+    for insight, transcript in rows:
+        _model_text, name_source = build_model_transcript(
+            transcript.text or "", transcript.speaker_segments
+        )
+        if not name_is_grounded(insight.ai_caller_name, name_source):
+            insight.ai_caller_name = None
+            cleared += 1
+    if cleared:
+        db.session.commit()
+        log.info("Cleared %d AI caller name(s) not spoken by the caller", cleared)
 
 
 def _seed_admin_user():

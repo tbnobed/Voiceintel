@@ -30,7 +30,58 @@ GEN_TIMEOUT_SECONDS = 30.0
 MAX_OUTPUT_TOKENS  = 350
 
 
-def _build_prompt(transcript: str, caller_name: Optional[str], caller_phone: Optional[str]) -> str:
+def build_model_transcript(transcript_text: str, speaker_segments=None) -> tuple[str, str]:
+    """
+    Return (text sent to the model, text the caller's name must come from).
+
+    Five9 call recordings have Agent/Caller turns. The model must see those
+    labels, otherwise it cannot tell the agent's greeting ("This is John from
+    Trinity Broadcasting Network") from the caller's own introduction. The
+    caller's name may only come from the caller's own turns.
+    """
+    turns = [
+        seg for seg in (speaker_segments or [])
+        if isinstance(seg, dict) and (seg.get("text") or "").strip()
+    ]
+    if not turns:
+        text = transcript_text or ""
+        return text, text
+    lines = []
+    caller_parts = []
+    for seg in turns:
+        role = "Caller" if seg.get("speaker") == "caller" else "Agent"
+        text = " ".join(seg["text"].split())
+        lines.append(f"{role}: {text}")
+        if role == "Caller":
+            caller_parts.append(text)
+    return "\n".join(lines), " ".join(caller_parts)
+
+
+_NAME_STOP_WORDS = {"from", "with", "at", "of", "calling", "here"}
+
+
+def name_is_grounded(name: Optional[str], source_text: str) -> bool:
+    """
+    True when every word of `name` is actually spoken in `source_text`.
+
+    The model sometimes invents a surname (or copies one from elsewhere);
+    a name the caller never said must not be shown as the caller's name.
+    """
+    if not name:
+        return False
+    tokens = re.findall(r"[A-Za-z][A-Za-z'\-]*", name)
+    if not tokens:
+        return False
+    spoken = {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'\-]*", source_text or "")}
+    return all(token.lower() in spoken for token in tokens)
+
+
+def _build_prompt(
+    transcript: str,
+    caller_name: Optional[str],
+    caller_phone: Optional[str],
+    is_call: bool = False,
+) -> str:
     """Build the Phi-3 prompt. Caller name/phone are passed in so the model
     can reference the caller naturally and write a usable suggested reply."""
     truncated = transcript.strip()
@@ -44,16 +95,36 @@ def _build_prompt(transcript: str, caller_name: Optional[str], caller_phone: Opt
     if caller_phone:
         contact_line = f"Caller phone: {caller_phone}\n"
 
+    if is_call:
+        intro = (
+            "You are a call analyst. The transcript below is a recorded phone "
+            "call. Each line starts with \"Agent:\" (our staff member) or "
+            "\"Caller:\" (the person who called). Read it and respond "
+        )
+        name_rule = (
+            "CALLER NAME: The name the Caller says for themselves on a "
+            "\"Caller:\" line, copied exactly as written there. Never use "
+            "the Agent's name or the organization's name. If the Caller does "
+            "not say their own name, write exactly \"Unknown\". Never guess, "
+            "complete, or add a surname that is not in the transcript.\n"
+        )
+    else:
+        intro = (
+            "You are a voicemail analyst. Read the transcript below and respond "
+        )
+        name_rule = (
+            "CALLER NAME: The caller's own name, copied exactly as they say "
+            "it in the transcript. If they do not state a name, write exactly "
+            "\"Unknown\". Never guess, complete, or add a surname that is not "
+            "in the transcript; never use a city, business, or generic label "
+            "(\"Wireless Caller\") as the name.\n"
+        )
     return (
         "<|user|>\n"
-        "You are a voicemail analyst. Read the transcript below and respond "
+        f"{intro}"
         "in EXACTLY this format — do not add any other sections, headings, "
         "or commentary.\n\n"
-        "CALLER NAME: The caller's full name as they introduce themselves "
-        "in the transcript (e.g. \"Hi, my name is David Gorman\" → "
-        "\"David Gorman\"). If they do not state a name, write exactly "
-        "\"Unknown\". Never guess; never use a city, business, or generic "
-        "label (\"Wireless Caller\") as the name.\n"
+        f"{name_rule}"
         "SUMMARY: One or two sentences in plain English describing what "
         f"{caller_label} said and why they called.\n"
         "INTENT: A short phrase (5-10 words) capturing the caller's primary goal.\n"
@@ -104,6 +175,15 @@ def _normalise_caller_name(raw: str) -> Optional[str]:
     # Reject multi-sentence / multi-line outputs — those are model run-on,
     # not a name.
     name = name.splitlines()[0].strip()
+    # Drop model commentary such as "(assuming from context)".
+    name = re.split(r"[(\[]", name, maxsplit=1)[0].strip() or name
+    # Keep only the name in "John from Trinity Broadcasting Network".
+    kept = []
+    for word in name.split():
+        if word.lower().strip(",") in _NAME_STOP_WORDS:
+            break
+        kept.append(word)
+    name = " ".join(kept).strip(", ")
     # Strip surrounding parens/brackets/quotes the model occasionally adds.
     name = name.strip("()[]<>\"' ")
     # Drop trailing punctuation.
@@ -161,6 +241,7 @@ def generate_summary(
     transcript_text: str,
     caller_name: Optional[str] = None,
     caller_phone: Optional[str] = None,
+    speaker_segments=None,
 ) -> dict:
     """
     Call Phi-3 mini and return a dict with the structured fields plus
@@ -179,7 +260,10 @@ def generate_summary(
             "duration_ms": 0,
         }
 
-    prompt = _build_prompt(transcript_text, caller_name, caller_phone)
+    model_text, name_source = build_model_transcript(transcript_text, speaker_segments)
+    prompt = _build_prompt(
+        model_text, caller_name, caller_phone, is_call=bool(speaker_segments)
+    )
     ollama_url = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434/v1")
 
     try:
@@ -198,6 +282,12 @@ def generate_summary(
             raise RuntimeError("Empty response from model")
 
         parsed = _parse_response(text)
+        if parsed["caller_name"] and not name_is_grounded(parsed["caller_name"], name_source):
+            logger.info(
+                "Discarding AI caller name %r: not spoken by the caller in the transcript",
+                parsed["caller_name"],
+            )
+            parsed["caller_name"] = None
         # If we didn't even get a summary, treat as a parsing failure.
         if not parsed["summary"]:
             raise RuntimeError(f"Could not parse SUMMARY from model output: {text[:200]!r}")
@@ -243,6 +333,9 @@ def generate_and_store(voicemail) -> dict:
         transcript_text,
         caller_name=ci.get("caller_name"),
         caller_phone=ci.get("phone"),
+        speaker_segments=(
+            voicemail.transcript.speaker_segments if voicemail.transcript else None
+        ),
     )
 
     insight = voicemail.insights
