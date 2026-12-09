@@ -118,6 +118,7 @@ def create_app():
         db.create_all()
         _ensure_voicemails_columns()
         _ensure_insights_columns()
+        _ensure_analytics_insights_columns()
         _ensure_transcript_columns()
         _seed_categories()
         _seed_five9_teams()
@@ -218,8 +219,8 @@ def _start_insights_scheduler(app):
     def _job():
         with app.app_context():
             try:
-                from app.services.insights_service import generate_and_store_insight
-                generate_and_store_insight()
+                from app.services.insights_service import generate_all_insights
+                generate_all_insights()
             except Exception as e:
                 log.error(f"Hourly insights job crashed: {e}", exc_info=True)
 
@@ -340,6 +341,41 @@ def _ensure_voicemails_columns():
     if not statements:
         return
 
+    with db.engine.begin() as conn:
+        for stmt in statements:
+            try:
+                conn.execute(text(stmt))
+                log.info(f"Schema guard: applied '{stmt}'")
+            except Exception as e:
+                log.warning(f"Schema guard: '{stmt}' failed: {e}")
+
+
+def _ensure_analytics_insights_columns():
+    """
+    Idempotent boot guard: add the `time_range` / `source` filter columns to
+    `analytics_insights` so the AI Insights card can be generated per
+    Analytics filter. Safe on Postgres and SQLite.
+    """
+    import logging as _logging
+    from sqlalchemy import inspect, text
+    log = _logging.getLogger(__name__)
+
+    try:
+        insp = inspect(db.engine)
+        if "analytics_insights" not in insp.get_table_names():
+            return
+        cols = {c["name"] for c in insp.get_columns("analytics_insights")}
+    except Exception as e:
+        log.warning(f"Schema guard: could not inspect analytics_insights table: {e}")
+        return
+
+    statements = []
+    if "time_range" not in cols:
+        statements.append("ALTER TABLE analytics_insights ADD COLUMN time_range VARCHAR(10)")
+    if "source" not in cols:
+        statements.append("ALTER TABLE analytics_insights ADD COLUMN source VARCHAR(10)")
+    if not statements:
+        return
     with db.engine.begin() as conn:
         for stmt in statements:
             try:

@@ -882,11 +882,13 @@ def analytics():
     status_rows = _sf(status_q).group_by(Voicemail.processing_status).all()
     status_dist = {s: c for s, c in status_rows}
 
-    # Latest cached AI insight is generated from ALL voicemails globally by
-    # the background scheduler, so we only show it to admins. Supervisors
-    # would otherwise see themes derived from other teams' transcripts.
+    # The cached AI insight for this exact filter (time range + source) is
+    # generated hourly from ALL teams' voicemails, so only admins see it.
+    # Supervisors would otherwise see themes from other teams' transcripts.
     from app.services.insights_service import get_latest_insight
-    latest_insight = get_latest_insight() if current_user.is_admin else None
+    latest_insight = (
+        get_latest_insight(time_range, source) if current_user.is_admin else None
+    )
 
     return render_template(
         "analytics.html",
@@ -928,7 +930,11 @@ def analytics_insights():
     if not current_user.is_admin:
         abort(403)
     from app.services.insights_service import get_latest_insight
-    row = get_latest_insight()
+    source = request.args.get("source", "all")
+    if source not in ("all", "email", "sftp"):
+        source = "all"
+    time_range, *_rest = _parse_time_range(request.args.get("range"), default="7d")
+    row = get_latest_insight(time_range, source)
     if row is None:
         return jsonify({
             "status":       "pending",

@@ -135,6 +135,11 @@ class AnalyticsInsight(db.Model):
     error_message = db.Column(db.Text)
     duration_ms   = db.Column(db.Integer)           # how long generation took
     generated_at  = db.Column(db.DateTime, default=datetime.utcnow, index=True, nullable=False)
+    # The Analytics filters this insight was generated for. One insight is
+    # kept per (time_range, source) so the card always matches the page.
+    # NULL on rows from before per-filter insights existed (never shown).
+    time_range    = db.Column(db.String(10), index=True)   # 24h|7d|30d|90d|all
+    source        = db.Column(db.String(10), index=True)   # all|email|sftp
 
 
 class Category(db.Model):

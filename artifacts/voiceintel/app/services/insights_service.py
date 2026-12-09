@@ -25,71 +25,74 @@ logger = logging.getLogger(__name__)
 # Imported lazily inside _build_prompt() to avoid a circular import.
 
 
-def _build_prompt() -> tuple[str | None, str | None]:
-    """
-    Aggregate analytics data and build the Phi-3 prompt.
-    Returns (prompt, error_message). If there is no data, returns (None, msg).
-    """
-    from app.routes.main import _filter_keywords  # local import to avoid cycle
+_SOURCE_NOUNS = {
+    "all":   "voicemails and call recordings",
+    "email": "voicemails",
+    "sftp":  "call recordings",
+}
 
-    now       = datetime.utcnow()
-    week_ago  = now - timedelta(days=7)
-    month_ago = now - timedelta(days=30)
+
+def _build_prompt(time_range: str = "7d", source: str = "all") -> tuple[str | None, str | None]:
+    """
+    Aggregate analytics data for ONE Analytics filter (time range + source)
+    and build the Phi-3 prompt. Every number and excerpt the model sees comes
+    from that period only, so the narrative matches the page around it.
+    Returns (prompt, no_data_message).
+    """
+    from app.routes.main import (  # local import to avoid cycle
+        _filter_keywords, _parse_time_range, _source_filter, _apply_time_range,
+    )
+
+    _key, _label, period_desc, cutoff_utc = _parse_time_range(time_range)
+    noun = _SOURCE_NOUNS.get(source, _SOURCE_NOUNS["all"])
 
     # Exclude soft-deleted voicemails from every aggregate the AI summarises.
-    not_deleted = Voicemail.deleted_at.is_(None)
+    def scoped(q):
+        q = q.filter(Voicemail.deleted_at.is_(None))
+        return _apply_time_range(_source_filter(q, source), cutoff_utc)
 
-    total = Voicemail.query.filter(not_deleted).count()
+    total = scoped(Voicemail.query).count()
     if total == 0:
-        return None, "No voicemail data to analyse yet."
+        return None, f"No {noun} in this period ({period_desc.lower()})."
 
-    urgent_count = Voicemail.query.filter(not_deleted, Voicemail.is_urgent == True).count()
-    week_count   = Voicemail.query.filter(not_deleted, Voicemail.received_at >= week_ago).count()
-    month_count  = Voicemail.query.filter(not_deleted, Voicemail.received_at >= month_ago).count()
+    urgent_count = scoped(Voicemail.query.filter(Voicemail.is_urgent == True)).count()
 
-    sentiment_rows = (
+    sentiment_rows = scoped(
         db.session.query(Insight.sentiment, func.count(Insight.id))
         .join(Voicemail, Voicemail.id == Insight.voicemail_id)
-        .filter(not_deleted)
-        .group_by(Insight.sentiment).all()
-    )
+    ).group_by(Insight.sentiment).all()
     sentiment_dist = {s or "neutral": c for s, c in sentiment_rows}
 
-    cat_rows = (
+    cat_rows = scoped(
         db.session.query(Category.name, func.count(Voicemail.id))
-        .join(Voicemail, Voicemail.category_id == Category.id, isouter=True)
-        .filter((Voicemail.id.is_(None)) | not_deleted)
-        .group_by(Category.name).order_by(func.count(Voicemail.id).desc()).limit(5).all()
-    )
+        .join(Voicemail, Voicemail.category_id == Category.id)
+    ).group_by(Category.name).order_by(func.count(Voicemail.id).desc()).limit(5).all()
 
     all_kw: list = []
-    kw_q = (
+    kw_q = scoped(
         db.session.query(Insight)
         .join(Voicemail, Voicemail.id == Insight.voicemail_id)
-        .filter(Insight.keywords.isnot(None), not_deleted)
-        .limit(200)
-    )
+        .filter(Insight.keywords.isnot(None))
+    ).order_by(desc(Voicemail.received_at)).limit(200)
     for ins in kw_q.all():
         if ins.keywords:
             all_kw.extend(_filter_keywords(ins.keywords))
     top_kw = [w for w, _ in Counter(all_kw).most_common(15)]
 
-    recent_vms = (
+    recent_vms = scoped(
         Voicemail.query
         .join(Transcript, Voicemail.id == Transcript.voicemail_id)
-        .filter(not_deleted, Transcript.text.isnot(None))
-        .order_by(desc(Voicemail.received_at))
-        .limit(12)
-        .all()
-    )
-    snippets = []
-    for vm in recent_vms:
-        if vm.transcript and vm.transcript.text:
-            snippets.append(f'- "{vm.transcript.text[:250]}"')
+        .filter(Transcript.text.isnot(None))
+    ).order_by(desc(Voicemail.received_at)).limit(12).all()
+    snippets = [
+        f'- "{vm.transcript.text[:250]}"'
+        for vm in recent_vms
+        if vm.transcript and vm.transcript.text
+    ]
 
     data_block = (
-        f"Total voicemails: {total}\n"
-        f"Last 7 days: {week_count} | Last 30 days: {month_count}\n"
+        f"Period: {period_desc}\n"
+        f"Total {noun} in this period: {total}\n"
         f"Urgent: {urgent_count} ({round(urgent_count / total * 100)}%)\n"
         f"Sentiment breakdown: {dict(sentiment_dist)}\n"
         f"Top categories: {[f'{n} ({c})' for n, c in cat_rows]}\n"
@@ -100,9 +103,12 @@ def _build_prompt() -> tuple[str | None, str | None]:
 
     prompt = (
         "<|user|>\n"
-        "You are a voicemail analyst. Based on the data below, write a concise analysis "
-        "in exactly 4 short paragraphs with these headings:\n\n"
-        "**Volume & Trends** — summarise call volume and any notable patterns.\n"
+        f"You are a call-center analyst. The data below covers ONLY {noun} "
+        f"from this period: {period_desc.lower()}. Describe only this period; "
+        "do not mention or guess about any other time span, and use the "
+        "numbers exactly as given. Write a concise analysis in exactly 4 short "
+        "paragraphs with these headings:\n\n"
+        "**Volume & Trends** — summarise volume and any notable patterns in this period.\n"
         "**Caller Sentiment & Urgency** — describe the emotional tone and urgency level.\n"
         "**Key Themes** — identify the most common topics callers raise.\n"
         "**Recommendations** — give 2-3 concrete, actionable suggestions.\n\n"
@@ -151,38 +157,73 @@ def _trim_repeats(text: str) -> str:
     return text[:cutoff].rstrip()
 
 
-def _trim_history(keep: int = 24) -> None:
-    """Delete all but the most recent `keep` rows so the table doesn't grow forever."""
-    ids_to_keep = [
-        r.id for r in
-        AnalyticsInsight.query.order_by(AnalyticsInsight.generated_at.desc()).limit(keep).all()
-    ]
-    if ids_to_keep:
-        AnalyticsInsight.query.filter(~AnalyticsInsight.id.in_(ids_to_keep)).delete(
+def _trim_history(keep_per_filter: int = 3) -> None:
+    """
+    Keep only the newest few rows for each (time_range, source) filter, and
+    drop legacy rows generated before insights were per-filter.
+    """
+    AnalyticsInsight.query.filter(
+        AnalyticsInsight.time_range.is_(None) | AnalyticsInsight.source.is_(None)
+    ).delete(synchronize_session=False)
+    keep_ids = []
+    for time_range, source in INSIGHT_FILTERS:
+        keep_ids.extend(
+            r.id for r in
+            AnalyticsInsight.query
+            .filter_by(time_range=time_range, source=source)
+            .order_by(AnalyticsInsight.generated_at.desc())
+            .limit(keep_per_filter)
+            .all()
+        )
+    if keep_ids:
+        AnalyticsInsight.query.filter(~AnalyticsInsight.id.in_(keep_ids)).delete(
             synchronize_session=False
         )
-        db.session.commit()
+    db.session.commit()
 
 
-def generate_and_store_insight() -> AnalyticsInsight:
+# Every Analytics filter combination gets its own insight. The default view
+# (7 days, all sources) is generated first so it is ready soonest after boot.
+_TIME_RANGES = ("7d", "24h", "30d", "90d", "all")
+_SOURCES = ("all", "email", "sftp")
+INSIGHT_FILTERS = [(r, s) for s in _SOURCES for r in _TIME_RANGES]
+
+
+def generate_all_insights() -> None:
+    """Hourly job: regenerate the insight for every Analytics filter."""
+    for time_range, source in INSIGHT_FILTERS:
+        try:
+            generate_and_store_insight(time_range, source, trim=False)
+        except Exception as e:
+            db.session.rollback()
+            logger.error(f"AI insights for {time_range}/{source} crashed: {e}", exc_info=True)
+    _trim_history()
+
+
+def generate_and_store_insight(
+    time_range: str = "7d", source: str = "all", trim: bool = True
+) -> AnalyticsInsight:
     """
     Build the prompt, call Ollama, and persist the result.
     Always inserts a row (success or error) so the UI can show what happened.
     """
     started_ms = int(time.time() * 1000)
 
-    prompt, no_data_msg = _build_prompt()
+    prompt, no_data_msg = _build_prompt(time_range, source)
     if no_data_msg:
         row = AnalyticsInsight(
+            time_range=time_range,
+            source=source,
             text=None,
-            status="error",
+            status="empty",
             error_message=no_data_msg,
             duration_ms=int(time.time() * 1000) - started_ms,
             generated_at=datetime.utcnow(),
         )
         db.session.add(row)
         db.session.commit()
-        _trim_history()
+        if trim:
+            _trim_history()
         return row
 
     ollama_url = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434/v1")
@@ -210,6 +251,8 @@ def generate_and_store_insight() -> AnalyticsInsight:
         text = _trim_repeats(text)
 
         row = AnalyticsInsight(
+            time_range=time_range,
+            source=source,
             text=text,
             status="success",
             duration_ms=int(time.time() * 1000) - started_ms,
@@ -217,8 +260,11 @@ def generate_and_store_insight() -> AnalyticsInsight:
         )
         db.session.add(row)
         db.session.commit()
-        _trim_history()
-        logger.info(f"AI insights generated successfully in {row.duration_ms} ms")
+        if trim:
+            _trim_history()
+        logger.info(
+            f"AI insights for {time_range}/{source} generated in {row.duration_ms} ms"
+        )
         return row
 
     except Exception as e:
@@ -226,6 +272,8 @@ def generate_and_store_insight() -> AnalyticsInsight:
         err_msg  = str(e).splitlines()[0][:500] if str(e) else "unknown"
         logger.error(f"AI insights generation failed: {err_type}: {err_msg}", exc_info=True)
         row = AnalyticsInsight(
+            time_range=time_range,
+            source=source,
             text=None,
             status="error",
             error_message=f"{err_type}: {err_msg}",
@@ -234,14 +282,16 @@ def generate_and_store_insight() -> AnalyticsInsight:
         )
         db.session.add(row)
         db.session.commit()
-        _trim_history()
+        if trim:
+            _trim_history()
         return row
 
 
-def get_latest_insight() -> AnalyticsInsight | None:
-    """Return the most recent insight row (any status), or None if the table is empty."""
+def get_latest_insight(time_range: str = "7d", source: str = "all") -> AnalyticsInsight | None:
+    """Return the most recent insight for this Analytics filter, or None."""
     return (
         AnalyticsInsight.query
+        .filter_by(time_range=time_range, source=source)
         .order_by(AnalyticsInsight.generated_at.desc())
         .first()
     )

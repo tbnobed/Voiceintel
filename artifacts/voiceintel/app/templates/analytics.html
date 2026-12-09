@@ -47,7 +47,7 @@
       Insights
     </span>
     <span style="font-size:10px; color:var(--muted);">
-      Phi-3 mini · Updated hourly
+      {{ range_desc }} · Phi-3 mini · Updated hourly
       {% if latest_insight and latest_insight.generated_at %}
         · <span id="ai-timestamp" data-ts="{{ latest_insight.generated_at.isoformat() }}Z">
             {{ latest_insight.generated_at | localtime('%Y-%m-%d %H:%M %Z') }}
@@ -58,7 +58,11 @@
   <div class="card-body" style="padding:20px 28px; font-size:13px; line-height:1.75; color:var(--vanilla);">
     {% if latest_insight is none %}
       <div style="color:var(--muted); font-style:italic;">
-        First analysis is being generated — check back in a minute.
+        The analysis for this period is being generated — check back in a few minutes.
+      </div>
+    {% elif latest_insight.status == 'empty' %}
+      <div style="color:var(--muted); font-style:italic;">
+        {{ latest_insight.error_message or 'Nothing received in this period.' }}
       </div>
     {% elif latest_insight.status == 'success' and latest_insight.text %}
       <div id="ai-body">{{ latest_insight.text }}</div>
